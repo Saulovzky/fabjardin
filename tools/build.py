@@ -160,7 +160,14 @@ def rebanadas():
     fotos = sorted(f for f in os.listdir(d) if f.endswith(".webp"))[:6] if os.path.isdir(d) else []
     colores = ["sol", "coral", "lima", "cian", "lila", "azul"]
     if fotos:
-        cols = "".join(f'<figure class="reb" tabindex="0"><img src="images/educacion/{f}" alt="Actividad en Fabjardin" loading="eager" decoding="async"></figure>' for f in fotos)
+        def _wh(f):
+            try:
+                from PIL import Image as _Im
+                with _Im.open(os.path.join(d, f)) as _im:
+                    return f' width="{_im.width}" height="{_im.height}"'
+            except Exception:
+                return ""
+        cols = "".join(f'<figure class="reb" tabindex="0"><img src="images/educacion/{f}"{_wh(f)} alt="Actividad en Fabjardin" loading="eager" decoding="async"></figure>' for f in fotos)
     else:
         cols = "".join(f'<figure class="reb t-{c}" tabindex="0"></figure>' for c in colores[:4])
     return f'<div class="rebanadas">{cols}</div>'
@@ -256,10 +263,20 @@ def pie():
 
 import json as _json
 import time as _time
-VERSION = _time.strftime("%Y%m%d%H%M")
+import re as _re
+import hashlib as _hl
+def _version():
+    h = _hl.md5()
+    for r in ("css/styles.css", "js/main.js", "js/config.js"):
+        try:
+            h.update(open(os.path.join(ROOT, r), "rb").read())
+        except OSError:
+            pass
+    return h.hexdigest()[:10]
+VERSION = _version()
 
 
-def jsonld(slug, titulo, desc):
+def jsonld(slug, titulo, desc, cuerpo=""):
     """Datos estructurados: negocio local en todas las páginas y Service en las de servicio."""
     org = {
         "@type": "LocalBusiness", "@id": f"{SITE_URL}/#negocio",
@@ -272,7 +289,25 @@ def jsonld(slug, titulo, desc):
         "hasMap": CONTACT["maps"], "areaServed": {"@type": "AdministrativeArea", "name": "Chalco y Región Volcanes, Estado de México"},
         "sameAs": [h for _, h, _ in REDES] + [FABLAB_PERFIL, CONTACT["maps"]],
     }
+    org["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Servicios de fabricación digital", "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": v[3], "url": f"{SITE_URL}/{v[0]}"}}
+        for v in globals().get("SEO_SERV", {}).values()]}
     datos = [dict(org, **{"@context": "https://schema.org"})]
+    if slug == "index.html":
+        datos.append({"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE_URL}/#sitio", "url": f"{SITE_URL}/",
+                      "name": NAME, "inLanguage": "es-MX", "publisher": {"@id": f"{SITE_URL}/#negocio"}})
+    m = _re.search(r'<div class="migas">(.*?)</div>', cuerpo, _re.S)
+    if m:
+        items = [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{SITE_URL}/"}]
+        for parte in m.group(1).split(" / ")[1:]:
+            nombre = _re.sub(r"<[^>]+>", "", parte).strip()
+            h = _re.search(r'href="([^"]+)"', parte)
+            it = {"@type": "ListItem", "position": len(items) + 1, "name": nombre}
+            if h:
+                it["item"] = f"{SITE_URL}/{h.group(1)}"
+            items.append(it)
+        items[-1]["item"] = f"{SITE_URL}/{slug}"
+        datos.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items})
     if slug in globals().get("SERV_SLUGS", ()):
         datos.append({"@context": "https://schema.org", "@type": "Service", "name": titulo, "description": desc,
                       "url": f"{SITE_URL}/{slug}", "provider": {"@id": f"{SITE_URL}/#negocio"},
@@ -298,7 +333,7 @@ def pagina(slug, titulo, desc, cuerpo, noindex=False):
     full = SEO_TITULOS.get(slug) or globals().get("SEO_TITULOS_SERV", {}).get(slug) or f"{titulo} · {NAME}"
     url = f"{SITE_URL}/" + ("" if slug == "index.html" else slug)
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
-    ld = "" if noindex else jsonld(slug, titulo, desc)
+    ld = "" if noindex else jsonld(slug, titulo, desc, cuerpo)
     return f"""<!doctype html>
 <html lang="es-MX">
 <head>
@@ -1010,8 +1045,18 @@ def main():
 
     urls = [s for s, p in PAGES.items() if not p[3]]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    import subprocess as _sp
+    def _lastmod(f):
+        try:
+            ruta = os.path.join(ROOT, f)
+            if _sp.run(["git", "diff", "--quiet", "HEAD", "--", ruta], cwd=ROOT).returncode != 0:
+                return _time.strftime("%Y-%m-%d")
+            r = _sp.run(["git", "log", "-1", "--format=%cs", "--", ruta], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+            return r or _time.strftime("%Y-%m-%d")
+        except Exception:
+            return _time.strftime("%Y-%m-%d")
     for s in urls:
-        sm.append(f"  <url><loc>{SITE_URL}/{'' if s == 'index.html' else s}</loc></url>")
+        sm.append(f"  <url><loc>{SITE_URL}/{'' if s == 'index.html' else s}</loc><lastmod>{_lastmod(s)}</lastmod></url>")
     sm.append("</urlset>")
     write("sitemap.xml", "\n".join(sm) + "\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
