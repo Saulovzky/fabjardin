@@ -713,10 +713,10 @@ SEO_SERV = {
         ["Personalizar joyería", "Marcar códigos, logos o QR en herramientas y piezas industriales", "Grabar cristalería y cerámica"]),
     "Prensas de calor": ("sublimacion-y-estampado-chalco.html",
         "Sublimación de playeras y tazas en Chalco | Fabjardin",
-        "Sublimación y vinil textil en Chalco: estampa playeras, bolsas, tazas, termos y mousepads con presión y temperatura exactas. Cotiza tu proyecto.",
+        "Sublimación y vinil textil en Chalco: playeras, tazas, termos y mousepads. Plancha de 40 × 40 cm, desde 1 pieza, entrega en 3 a 5 días y envíos.",
         "Sublimación y estampado en Chalco",
         "Con prensas de calor personalizamos prendas y artículos mediante sublimación o vinil textil, con presión y temperatura exactas.",
-        ["Playeras", "Bolsas", "Ropa deportiva", "Tazas", "Termos", "Mousepads"],
+        ["Playeras y prendas de poliéster", "Tazas", "Termos y vasos", "Mousepads y portavasos", "Bolsas y uniformes (vinil textil)"],
         ["Estampar playeras y bolsas", "Aplicar vinil textil en ropa deportiva", "Personalizar tazas, termos y mousepads"]),
     "Impresión 3D de filamento": ("impresion-3d-chalco.html",
         "Impresión 3D en Chalco: prototipos y piezas | Fabjardin",
@@ -798,11 +798,11 @@ SERV_EXTRA = {
             "Fabjardin ofrece corte y grabado láser CO2 en Chalco, Estado de México. Cortamos a hoja completa de material y aceptamos cualquier archivo vectorial (SVG, DXF, AI, PDF). "
             "Si todavía no tienes el diseño, lo vectorizamos y lo diseñamos contigo. La entrega típica es de 3 a 5 días, según la complejidad y la cantidad; el precio depende de cada proyecto. También hacemos envíos."),
         "grupos": [
-            ("Cortamos y grabamos", ["Madera, MDF y triplay", "Acrílico transparente y de colores", "Cartón y papel", "Cuero natural", "Textiles y fieltro", "Hule y espumas sin PVC", "Algunos plásticos, como PET y POM"]),
+            ("Cortamos y grabamos", ["Madera, MDF y triplay (MDF hasta 19 mm)", "Acrílico transparente y de colores (hasta 15 mm)", "Cartón y papel", "Cuero natural", "Textiles y fieltro", "Hule y espumas sin PVC", "Algunos plásticos, como PET y POM"]),
             ("Solo grabamos", ["Vidrio", "Piedra", "Metal anodizado o pintado"]),
             ("No procesamos", ["PVC y vinilos", "Piel sintética", "Fibra de vidrio", "Metales sin recubrir (para ellos tenemos grabado láser UV)"]),
         ],
-        "nota": "El grosor máximo depende del material y de la potencia del láser. Cuéntanos qué material usarás y te confirmamos antes de cotizar. Si dudas de un material, pregúntanos: no cortamos nada que sea inseguro para la máquina o para ti.",
+        "nota": "El grosor máximo depende del material. Cortamos MDF de hasta 19 mm y acrílico de hasta 15 mm; los demás materiales se prueban. Cuéntanos qué material usarás y te confirmamos antes de cotizar. Si dudas de un material, pregúntanos: no cortamos nada que sea inseguro para la máquina o para ti.",
         "pasos": [
             ("Nos envías tu archivo o tu idea", "Acepta cualquier archivo vectorial (SVG, DXF, AI, PDF). Si no lo tienes, lo vectorizamos y diseñamos contigo."),
             ("Te cotizamos", "El precio depende del material, la cantidad y la complejidad del proyecto."),
@@ -811,6 +811,7 @@ SERV_EXTRA = {
         ],
         "faq": [
             ("¿Qué tamaño máximo de pieza pueden cortar?", "Cortamos a hoja completa de material."),
+            ("¿Qué grosor pueden cortar?", "Depende del material. Cortamos MDF de hasta 19 mm y acrílico de hasta 15 mm. Los demás materiales los probamos; cuéntanos cuál usarás y te confirmamos."),
             ("¿Qué materiales se pueden cortar con láser CO2?", "Madera, MDF, triplay, acrílico, cartón, papel, cuero natural, textiles, hule y espumas sin PVC. El vidrio, la piedra y el metal anodizado o pintado solo se graban. No procesamos PVC, vinilos, piel sintética ni fibra de vidrio."),
             ("¿Qué archivos necesito para cortar?", "Cualquier archivo vectorial, como SVG, DXF, AI o PDF."),
             ("No tengo diseño, ¿pueden hacerlo?", "Sí. Vectorizamos tu imagen o logotipo y diseñamos la pieza contigo, desde una idea hasta el archivo listo para cortar."),
@@ -850,6 +851,36 @@ SERV_EXTRA = {
             ("¿Dónde hacen grabado láser UV en Chalco?", f"En nuestro laboratorio: {DIR}."),
         ],
     },
+    "Prensas de calor": {
+        "resumen": ("En resumen",
+            "Fabjardin ofrece sublimación y vinil textil en Chalco, Estado de México. Estampamos todo lo que se puede sublimar: playeras y prendas de poliéster, tazas, termos, mousepads y más, con una plancha de 40 × 40 cm y una plancha especial para tazas. "
+            "Trabajamos desde una sola pieza hasta series, con diseños tuyos o nuestros: si no tienes diseño, lo diseñamos según tu necesidad. La entrega típica es de 3 a 5 días, según la complejidad y la cantidad; el precio depende de cada proyecto. También hacemos envíos."),
+        "grupos": [
+            ("Sublimamos", ["Playeras y prendas de poliéster", "Tazas, con plancha especial", "Termos y vasos con recubrimiento", "Mousepads y portavasos", "Llaveros y placas", "Fundas de celular, rompecabezas y otras piezas con recubrimiento para sublimar"]),
+            ("Vinil textil", ["Playeras y sudaderas de algodón o mezclas", "Telas oscuras, donde la sublimación no se ve bien", "Ropa deportiva y uniformes", "Bolsas de tela"]),
+            ("Qué tener en cuenta", ["Plancha de 40 × 40 cm para prendas y piezas planas, y plancha especial para tazas", "La sublimación funciona en poliéster y en superficies con recubrimiento; el algodón puro se estampa con vinil textil", "Los colores se ven mejor sobre fondos blancos o claros", "Desde 1 pieza hasta series"]),
+        ],
+        "titulo_mat": "Qué estampamos",
+        "nota": "Cuéntanos qué pieza quieres estampar y te confirmamos qué técnica es la mejor antes de cotizar. Si dudas de un material, pregúntanos.",
+        "pasos": [
+            ("Nos cuentas qué quieres estampar", "Puedes traer tu diseño o lo diseñamos según tu necesidad. Aceptamos cualquier archivo vectorial (SVG, DXF, AI, PDF); si es una imagen o logotipo, lo vectorizamos contigo."),
+            ("Te cotizamos", "El precio depende de la pieza, la técnica, la cantidad y si necesita diseño. Trabajamos desde una pieza hasta series."),
+            ("Estampamos", "La entrega típica es de 3 a 5 días, según la complejidad y la cantidad."),
+            ("Recibes tu pedido", "Lo recoges en nuestro taller en Chalco o te lo enviamos."),
+        ],
+        "faq": [
+            ("¿Qué tamaño máximo pueden estampar?", "Nuestra plancha es de 40 × 40 cm. Para tazas usamos una plancha especial."),
+            ("¿Qué se puede sublimar?", "Playeras y prendas de poliéster, tazas, termos, mousepads, portavasos, llaveros, placas y otras piezas con recubrimiento para sublimar. Estampamos todo lo sublimable."),
+            ("¿Se puede estampar en algodón o en playeras oscuras?", "La sublimación no funciona bien en algodón puro ni en colores oscuros, porque la tinta es translúcida. Para esos casos usamos vinil textil."),
+            ("¿Qué diferencia hay entre sublimación y vinil textil?", "En la sublimación la tinta se integra al poliéster o al recubrimiento mediante calor, ideal para diseños a todo color en telas claras y en tazas. El vinil textil es una lámina de color cortada y aplicada con calor; funciona en algodón y en telas oscuras, ideal para uno o pocos colores."),
+            ("¿Pueden estampar una sola pieza?", "Sí. Trabajamos desde una pieza hasta series."),
+            ("¿Pongo mi diseño o lo hacen ustedes?", "Como prefieras: usamos tu diseño, ponemos uno nuestro o lo diseñamos según tu necesidad."),
+            ("¿Cuánto tarda mi pedido?", "De 3 a 5 días, según la complejidad y la cantidad del proyecto."),
+            ("¿Cuánto cuesta la sublimación?", "Depende del proyecto: pieza, técnica, cantidad y si necesita diseño. Cuéntanos tu idea y te enviamos una cotización."),
+            ("¿Hacen envíos?", "Sí, hacemos envíos. Al cotizar dinos a dónde lo necesitas."),
+            ("¿Dónde hacen sublimación en Chalco?", f"En nuestro laboratorio: {DIR}."),
+        ],
+    },
 }
 FAQ_POR_SLUG = {SEO_SERV[n][0]: e["faq"] for n, e in SERV_EXTRA.items()}
 
@@ -868,7 +899,7 @@ def extra_servicio(nombre):
         return ""
     out = ""
     cards = "".join(f'<div class="mat-grupo mat-grupo--{i}"><h3>{escape(g)}</h3>{puntos(l)}</div>' for i, (g, l) in enumerate(e["grupos"], 1))
-    out += bloque("papel", cabeza("Qué materiales trabajamos") + f'<div class="mat-grupos">{cards}</div><p class="nota-mat">{escape(e["nota"])}</p>', "que-materiales")
+    out += bloque("papel", cabeza(e.get("titulo_mat", "Qué materiales trabajamos")) + f'<div class="mat-grupos">{cards}</div><p class="nota-mat">{escape(e["nota"])}</p>', "que-materiales")
     out += bloque("hoja", cabeza("Cómo trabajamos") + pasos(e["pasos"]), "proceso")
     fq = "".join(f'<details class="faq-item"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q, a in e["faq"])
     out += bloque("papel", cabeza("Preguntas frecuentes") + f'<div class="faq">{fq}</div>', "preguntas")
