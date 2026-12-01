@@ -296,6 +296,9 @@ def jsonld(slug, titulo, desc, cuerpo=""):
     if slug == "index.html":
         datos.append({"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE_URL}/#sitio", "url": f"{SITE_URL}/",
                       "name": NAME, "inLanguage": "es-MX", "publisher": {"@id": f"{SITE_URL}/#negocio"}})
+    if slug in globals().get("FAQ_POR_SLUG", {}):
+        datos.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ_POR_SLUG[slug]]})
     m = _re.search(r'<div class="migas">(.*?)</div>', cuerpo, _re.S)
     if m:
         items = [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{SITE_URL}/"}]
@@ -696,10 +699,10 @@ def equipamiento():
 SEO_SERV = {
     "Corte láser CO2": ("corte-laser-chalco.html",
         "Corte láser en madera y acrílico en Chalco | Fabjardin",
-        "Corte y grabado láser CO2 en Chalco: madera, acrílico, cartón, cuero, papel y textiles. Maquetas, cajas personalizadas y joyería en acrílico. Cotiza tu proyecto.",
+        "Corte y grabado láser CO2 en Chalco: madera, MDF, acrílico, cartón y cuero. Hoja completa, entrega en 3 a 5 días y envíos. Cotiza tu proyecto.",
         "Corte y grabado láser en Chalco",
-        "Cortamos y grabamos con láser CO2 tus diseños digitales en distintos materiales, desde una pieza única hasta pequeñas series.",
-        ["Madera", "Acrílico", "Cartón", "Cuero", "Papel", "Textiles"],
+        "Cortamos y grabamos con láser CO2 tus diseños digitales en distintos materiales, desde una pieza única hasta hoja completa.",
+        ["Madera, MDF y triplay", "Acrílico transparente y de colores", "Cartón y papel", "Cuero natural", "Textiles y fieltro", "Hule y espumas sin PVC", "Vidrio y piedra (solo grabado)"],
         ["Maquetas arquitectónicas", "Cajas personalizadas", "Grabado en cuero", "Joyería en acrílico"]),
     "Grabado láser UV": ("grabado-laser-uv-chalco.html",
         "Grabado láser UV en metal y vidrio en Chalco | Fabjardin",
@@ -787,6 +790,61 @@ page("laboratorio.html", "Laboratorio de fabricación digital",
      + llamado("¿Aún no sabes por dónde iniciar? Conéctate con el equipo", "", "Escribir por WhatsApp", CONTACT["wa"]))
 
 
+# Contenido ampliado por servicio (respuesta directa, materiales, proceso y preguntas frecuentes)
+DIR = "C. 5 de Febrero No. 23B, Col. La Bomba, Chalco de Díaz Covarrubias, Estado de México"
+SERV_EXTRA = {
+    "Corte láser CO2": {
+        "resumen": ("En resumen",
+            "Fabjardin ofrece corte y grabado láser CO2 en Chalco, Estado de México. Cortamos a hoja completa de material y aceptamos cualquier archivo vectorial (SVG, DXF, AI, PDF). "
+            "Si todavía no tienes el diseño, lo vectorizamos y lo diseñamos contigo. La entrega típica es de 3 a 5 días, según la complejidad y la cantidad; el precio depende de cada proyecto. También hacemos envíos."),
+        "grupos": [
+            ("Cortamos y grabamos", ["Madera, MDF y triplay", "Acrílico transparente y de colores", "Cartón y papel", "Cuero natural", "Textiles y fieltro", "Hule y espumas sin PVC", "Algunos plásticos, como PET y POM"]),
+            ("Solo grabamos", ["Vidrio", "Piedra", "Metal anodizado o pintado"]),
+            ("No procesamos", ["PVC y vinilos", "Piel sintética", "Fibra de vidrio", "Metales sin recubrir (para ellos tenemos grabado láser UV)"]),
+        ],
+        "nota": "El grosor máximo depende del material y de la potencia del láser. Cuéntanos qué material usarás y te confirmamos antes de cotizar. Si dudas de un material, pregúntanos: no cortamos nada que sea inseguro para la máquina o para ti.",
+        "pasos": [
+            ("Nos envías tu archivo o tu idea", "Acepta cualquier archivo vectorial (SVG, DXF, AI, PDF). Si no lo tienes, lo vectorizamos y diseñamos contigo."),
+            ("Te cotizamos", "El precio depende del material, la cantidad y la complejidad del proyecto."),
+            ("Cortamos y grabamos", "La entrega típica es de 3 a 5 días, según la complejidad y la cantidad."),
+            ("Recibes tu pedido", "Lo recoges en nuestro taller en Chalco o te lo enviamos."),
+        ],
+        "faq": [
+            ("¿Qué tamaño máximo de pieza pueden cortar?", "Cortamos a hoja completa de material."),
+            ("¿Qué materiales se pueden cortar con láser CO2?", "Madera, MDF, triplay, acrílico, cartón, papel, cuero natural, textiles, hule y espumas sin PVC. El vidrio, la piedra y el metal anodizado o pintado solo se graban. No procesamos PVC, vinilos, piel sintética ni fibra de vidrio."),
+            ("¿Qué archivos necesito para cortar?", "Cualquier archivo vectorial, como SVG, DXF, AI o PDF."),
+            ("No tengo diseño, ¿pueden hacerlo?", "Sí. Vectorizamos tu imagen o logotipo y diseñamos la pieza contigo, desde una idea hasta el archivo listo para cortar."),
+            ("¿Cuánto tarda mi pedido?", "De 3 a 5 días, según la complejidad y la cantidad del proyecto."),
+            ("¿Cuánto cuesta el corte láser?", "Depende del proyecto: material, cantidad, complejidad y si necesita diseño. Cuéntanos tu idea y te enviamos una cotización."),
+            ("¿Hacen envíos?", "Sí, hacemos envíos. Al cotizar dinos a dónde lo necesitas."),
+            ("¿Dónde hacen corte láser en Chalco?", f"En nuestro laboratorio: {DIR}."),
+        ],
+    },
+}
+FAQ_POR_SLUG = {SEO_SERV[n][0]: e["faq"] for n, e in SERV_EXTRA.items()}
+
+
+def resumen_servicio(nombre):
+    e = SERV_EXTRA.get(nombre)
+    if not e:
+        return ""
+    t, txt = e["resumen"]
+    return bloque("hoja", f'<div class="resumen"><h2>{escape(t)}</h2><p>{escape(txt)}</p></div>', "resumen")
+
+
+def extra_servicio(nombre):
+    e = SERV_EXTRA.get(nombre)
+    if not e:
+        return ""
+    out = ""
+    cards = "".join(f'<div class="mat-grupo mat-grupo--{i}"><h3>{escape(g)}</h3>{puntos(l)}</div>' for i, (g, l) in enumerate(e["grupos"], 1))
+    out += bloque("papel", cabeza("Qué materiales trabajamos") + f'<div class="mat-grupos">{cards}</div><p class="nota-mat">{escape(e["nota"])}</p>', "que-materiales")
+    out += bloque("hoja", cabeza("Cómo trabajamos") + pasos(e["pasos"]), "proceso")
+    fq = "".join(f'<details class="faq-item"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q, a in e["faq"])
+    out += bloque("papel", cabeza("Preguntas frecuentes") + f'<div class="faq">{fq}</div>', "preguntas")
+    return out
+
+
 def pagina_servicio(nombre, i):
     slug, tit, desc, h1, intro, mats, usos = SEO_SERV[nombre]
     archivo = next((a for n, a, _, _ in SERVICES if n == nombre), "")
@@ -794,9 +852,11 @@ def pagina_servicio(nombre, i):
     page_slug_titles[slug] = tit
     page(slug, h1, desc,
          hero_int(h1, intro, ['<a href="laboratorio.html">Laboratorio</a>', escape(nombre)], lineal=True)
+         + resumen_servicio(nombre)
          + bloque("papel", '<div class="serv-dos">' + (f'<figure class="serv-foto">{foto("images/servicios/" + archivo, f"{h1}: {nombre} en el laboratorio de fabricación digital de Fabjardin")}</figure>' if archivo else "")
                   + '<div class="serv-col"><h2>Materiales con los que trabajamos</h2>' + puntos(mats)
                   + '</div><div class="serv-col serv-col--2"><h2>Para qué sirve</h2>' + puntos(usos) + '</div></div>', "materiales")
+         + extra_servicio(nombre)
          + bloque("papel", cabeza("Otros servicios del laboratorio") + f'<ul class="otros-serv">{otros}</ul>', "otros")
          + llamado("¿Cotizamos tu proyecto?", "", "Solicitar cotización", cot(nombre)))
 

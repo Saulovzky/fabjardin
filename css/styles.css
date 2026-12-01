@@ -821,3 +821,24 @@ body[data-tono="azul"] .bloque--tinta .panel p { color: var(--suave); }
 @media (max-width: 900px) {
   .nav a.enlace { white-space: normal; overflow-wrap: anywhere; }
 }
+
+/* Servicio ampliado: resumen, grupos de materiales, preguntas frecuentes */
+.resumen { max-width: 920px; }
+.resumen h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--tinta); margin: 0 0 .6rem; }
+.resumen p { margin: 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.6; color: var(--texto); }
+.mat-grupos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.mat-grupo { border-radius: 24px; padding: clamp(1.2rem, 2.4vw, 1.8rem); background: var(--lima); color: var(--tinta); }
+.mat-grupo--2 { background: var(--cian); }
+.mat-grupo--3 { background: var(--hoja); box-shadow: inset 0 0 0 2px var(--trazo); }
+.mat-grupo h3 { font-size: clamp(1.4rem, 2vw, 1.8rem); margin: 0 0 .2rem; color: var(--tinta); }
+.mat-grupo .puntos li::before { background: var(--tinta); }
+.nota-mat { margin: 1.2rem 0 0; max-width: 78ch; color: var(--suave); }
+.faq { display: grid; gap: .6rem; margin-top: 1.2rem; max-width: 920px; }
+.faq-item { background: var(--hoja); border-radius: 18px; padding: 0 1.3rem; }
+.faq-item summary { cursor: pointer; list-style: none; padding: 1.1rem 2rem 1.1rem 0; font-weight: 700; color: var(--tinta); position: relative; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 1.5rem; line-height: 1; }
+.faq-item[open] summary::after { content: "–"; }
+.faq-item summary:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: 8px; }
+.faq-item p { margin: 0 0 1.1rem; color: var(--suave); line-height: 1.6; }
+@media (max-width: 900px) { .mat-grupos { grid-template-columns: 1fr; } }
