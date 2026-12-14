@@ -296,6 +296,8 @@ def jsonld(slug, titulo, desc, cuerpo=""):
     if slug == "index.html":
         datos.append({"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE_URL}/#sitio", "url": f"{SITE_URL}/",
                       "name": NAME, "inLanguage": "es-MX", "publisher": {"@id": f"{SITE_URL}/#negocio"}})
+    for ev in globals().get("EVENTOS_POR_SLUG", {}).get(slug, []):
+        datos.append(dict(ev, **{"@context": "https://schema.org"}))
     if slug in globals().get("FAQ_POR_SLUG", {}):
         datos.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ_POR_SLUG[slug]]})
@@ -326,6 +328,7 @@ SEO_TITULOS = {
     "innovacion-y-emprendimiento.html": "Innovación y emprendimiento en Chalco | Fabjardin",
     "educacion.html": "Talleres y cursos de tecnología en Chalco | Fabjardin",
     "comunidad.html": "Comunidad, eventos y noticias | Fabjardin Chalco",
+    "talleres-navidenos-chalco.html": "Talleres navideños sin costo en Chalco | Fabjardin",
     "contacto.html": "Cotiza tu proyecto de fabricación digital | Fabjardin",
     "politica-de-privacidad.html": "Aviso de privacidad | Fabjardin",
     "terminos-de-los-servicios.html": "Términos de los servicios | Fabjardin",
@@ -352,7 +355,7 @@ def pagina(slug, titulo, desc, cuerpo, noindex=False):
 <meta property="og:title" content="{escape(full)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE_URL}/images/og-fabjardin.png">
+<meta property="og:image" content="{SITE_URL}/{OG_POR_SLUG.get(slug, "images/og-fabjardin.png")}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -1102,6 +1105,92 @@ page("educacion.html", "Educación",
      ]), "instituciones")
      + llamado("Capacita a tu equipo o a tu grupo", "", "Solicitar información", cot("Educación / talleres")))
 
+# ---- Eventos ----
+OG_POR_SLUG = {"talleres-navidenos-chalco.html": "images/eventos/talleres-navidenos-2026-og.jpg"}
+EV_SLUG = "talleres-navidenos-chalco.html"
+EV_POSTER = "images/eventos/talleres-navidenos-2026.webp"
+EV_LUGAR = "Centro Regional de Cultura de Chalco"
+EV_FIN = "2026-12-19"
+EV_TALLERES = [
+    ("Taller 1", "Tarjetas navideñas", "Viernes 18 de diciembre", "3:00 p. m.", "2026-12-18T15:00:00-06:00",
+     "Crea tus propias tarjetas navideñas, una actividad creativa para decorar y regalar en estas fiestas."),
+    ("Taller 2", "Autómatas navideños", "Viernes 18 de diciembre", "3:00 p. m.", "2026-12-18T15:00:00-06:00",
+     "Descubre cómo funcionan los mecanismos y arma un autómata navideño: una figura de madera que se mueve al girar una manivela."),
+    ("Taller 3", "Café de reparación", "Sábado 19 de diciembre", "1:00 p. m.", "2026-12-19T13:00:00-06:00",
+     "Aprende a reparar objetos y aparatos sencillos, como las series de luces navideñas, en lugar de desecharlos."),
+]
+EVENTOS_POR_SLUG = {EV_SLUG: [
+    {"@type": "Event",
+     "name": f"{t[1]} · Talleres navideños sin costo en Chalco",
+     "description": f"{t[5]} Actividad sin costo en el {EV_LUGAR}, organizada por Fabjardin.",
+     "startDate": t[4],
+     "eventStatus": "https://schema.org/EventScheduled",
+     "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+     "location": {"@type": "Place", "name": EV_LUGAR,
+                  "address": {"@type": "PostalAddress", "addressLocality": "Chalco", "addressRegion": "Estado de México", "addressCountry": "MX"}},
+     "image": [f"{SITE_URL}/{EV_POSTER}", f"{SITE_URL}/images/eventos/talleres-navidenos-2026-og.jpg"],
+     "isAccessibleForFree": True,
+     "inLanguage": "es-MX",
+     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MXN", "availability": "https://schema.org/InStock", "url": f"{SITE_URL}/{EV_SLUG}"},
+     "organizer": {"@type": "Organization", "name": NAME, "url": SITE_URL}}
+    for t in EV_TALLERES]}
+EV_FAQ = [
+    ("¿Los talleres navideños tienen costo?", "No, todos los talleres y actividades navideñas son sin costo."),
+    ("¿Cuándo son los talleres navideños en Chalco?", "El viernes 18 y el sábado 19 de diciembre de 2026. Las tarjetas navideñas y los autómatas navideños son el viernes 18 a las 3:00 p. m.; el café de reparación es el sábado 19 a la 1:00 p. m."),
+    ("¿Dónde son los talleres?", f"En el {EV_LUGAR}."),
+    ("¿Qué actividades navideñas hay?", "Tres talleres: tarjetas navideñas, autómatas navideños y un café de reparación."),
+    ("¿Quién organiza los talleres?", "Fabjardin, Centro de Innovación y Tecnologías Creativas, junto con el Centro Regional de Cultura de Chalco y el Gobierno del Estado de México."),
+    ("¿Cómo me entero de más actividades?", "Escríbenos desde la página de contacto o por WhatsApp y te avisamos de las próximas actividades abiertas al público."),
+]
+FAQ_POR_SLUG[EV_SLUG] = EV_FAQ
+
+
+def ev_finalizado():
+    return _time.strftime("%Y-%m-%d") > EV_FIN
+
+
+def ev_tarjeta():
+    ins = '<span class="ev-estado">Evento finalizado</span>' if ev_finalizado() else '<span class="ev-estado ev-estado--abierto">Próximo evento · Sin costo</span>'
+    return f"""<article class="ev-card">
+  <a class="ev-cartel" href="{EV_SLUG}" aria-label="Ver los talleres navideños">{foto(EV_POSTER, "Cartel de los talleres navideños sin costo en Chalco, 18 y 19 de diciembre")}</a>
+  <div class="ev-info">
+    {ins}
+    <h3>Talleres navideños en Chalco</h3>
+    <p class="ev-datos"><strong>Viernes 18 y sábado 19 de diciembre</strong> · {EV_LUGAR}</p>
+    <p>Tarjetas navideñas, autómatas navideños y un café de reparación. Actividades navideñas sin costo para vivir la Navidad creando.</p>
+    <div class="fila-botones"><a class="boton boton--lleno" href="{EV_SLUG}">Ver los talleres</a></div>
+  </div>
+</article>"""
+
+
+_tal = "".join(
+    f'<div class="mat-grupo mat-grupo--{i}"><p class="ev-num">{t[0]}</p><h3>{escape(t[1])}</h3>'
+    f'<p class="ev-hora"><strong>{t[2]}</strong><br>{t[3]}</p><p>{escape(t[5])}</p></div>'
+    for i, t in enumerate(EV_TALLERES, 1))
+_faq = "".join(f'<details class="faq-item"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q, a in EV_FAQ)
+page(EV_SLUG, "Talleres navideños",
+     "Actividades navideñas sin costo en Chalco: tarjetas, autómatas y café de reparación. 18 y 19 de diciembre en el Centro Regional de Cultura de Chalco.",
+     hero_int("Talleres navideños sin costo en Chalco",
+              "Tarjetas navideñas, autómatas navideños y un café de reparación el 18 y 19 de diciembre.",
+              ['<a href="comunidad.html">Comunidad</a>', "Talleres navideños"])
+     + bloque("hoja", f"""<div class="evento">
+  <figure class="evento-cartel">{foto(EV_POSTER, "Cartel de los talleres navideños sin costo en Chalco, 18 y 19 de diciembre")}</figure>
+  <div class="evento-texto">
+    <h2>Talleres y actividades navideñas cerca de ti</h2>
+    <p>Si buscas talleres navideños o actividades navideñas en Chalco, aquí las tienes: tres talleres <strong>sin costo</strong> para crear, aprender y reparar en comunidad, organizados por Fabjardin con el {EV_LUGAR} y el Gobierno del Estado de México.</p>
+    <ul class="ev-lista">
+      <li><strong>Cuándo:</strong> viernes 18 y sábado 19 de diciembre de 2026</li>
+      <li><strong>Dónde:</strong> {EV_LUGAR}</li>
+      <li><strong>Costo:</strong> sin costo</li>
+    </ul>
+    <div class="fila-botones"><a class="boton boton--lleno" href="contacto.html">Quiero más informes</a></div>
+  </div>
+</div>""", "evento")
+     + bloque("papel", cabeza("Los tres talleres") + f'<div class="mat-grupos">{_tal}</div>', "talleres")
+     + bloque("hoja", cabeza("Preguntas frecuentes") + f'<div class="faq">{_faq}</div>', "preguntas")
+     + llamado("¿Quieres enterarte de más actividades?", "Escríbenos y te avisamos de las próximas actividades abiertas al público.", "Escríbenos", "contacto.html"))
+
+
 # ---- Comunidad ----
 page("comunidad.html", "Comunidad",
      "Comunidad Fabjardin en Chalco: eventos, proyectos y noticias de las colaboraciones con instituciones, escuelas y emprendedores de la región.",
@@ -1110,8 +1199,9 @@ page("comunidad.html", "Comunidad",
               ["Comunidad"])
      + bloque("papel", f"""<div class="dividido">
   <h2>Eventos y agenda</h2><div class="der">
-    <p class="texto-largo">Talleres, jornadas abiertas y encuentros con la comunidad. Pronto publicaremos aquí el calendario.</p>
-    <div class="fila-botones"><a class="boton boton--lleno" href="contacto.html">Quiero enterarme</a></div>{panel("Próximamente", "Escríbenos y te avisamos de las próximas actividades abiertas al público.", "Escríbenos", "contacto.html")}</div></div>""", "agenda")
+    <p class="texto-largo">Talleres, jornadas abiertas y encuentros con la comunidad.</p>
+    {ev_tarjeta()}
+    {panel("Próximamente", "Escríbenos y te avisamos de las próximas actividades abiertas al público.", "Escríbenos", "contacto.html")}</div></div>""", "agenda")
      + bloque("hoja", cabeza("Proyectos", "Más de 2,200 proyectos finalizados, desde maquetas y prototipos hasta productos de emprendedores. Conoce lo que hemos hecho en nuestro informe de actividades.")
               + f'<div class="fila-botones"><a class="boton boton--lleno" href="{IMPACT_REPORT}" target="_blank" rel="noopener">Ver informe de actividades</a></div>', "proyectos")
      + bloque("papel", cabeza("Noticias") + evidencias(), "noticias")

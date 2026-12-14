@@ -842,3 +842,30 @@ body[data-tono="azul"] .bloque--tinta .panel p { color: var(--suave); }
 .faq-item summary:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: 8px; }
 .faq-item p { margin: 0 0 1.1rem; color: var(--suave); line-height: 1.6; }
 @media (max-width: 900px) { .mat-grupos { grid-template-columns: 1fr; } }
+
+/* Eventos: tarjeta en Comunidad y página del evento */
+.ev-card { display: grid; grid-template-columns: minmax(0, 180px) minmax(0, 1fr); gap: 1.4rem; align-items: start; background: var(--hoja); border-radius: 24px; padding: clamp(1rem, 2vw, 1.4rem); margin: 1.2rem 0 1.6rem; }
+.ev-cartel { display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(47,65,86,.18); }
+.ev-cartel img { display: block; width: 100%; height: auto; }
+.ev-info h3 { margin: .3rem 0 .4rem; font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--tinta); }
+.ev-info p { margin: 0 0 .6rem; line-height: 1.55; }
+.ev-datos { color: var(--tinta); }
+.ev-estado { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: .25rem .7rem; border-radius: 999px; background: var(--trazo); color: var(--tinta); }
+.ev-estado--abierto { background: var(--lima); }
+.evento { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 3rem); align-items: start; }
+.evento-cartel { margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(47,65,86,.2); }
+.evento-cartel img { display: block; width: 100%; height: auto; }
+.evento-texto h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--tinta); margin: 0 0 .8rem; }
+.evento-texto p { line-height: 1.65; }
+.ev-lista { list-style: none; padding: 0; margin: 1rem 0 1.4rem; display: grid; gap: .5rem; }
+.ev-lista li { padding: .7rem 1rem; background: #fff; border-radius: 14px; box-shadow: inset 0 0 0 2px var(--trazo); }
+.ev-num { margin: 0; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; }
+.ev-hora { margin: .3rem 0 .6rem; }
+@media (max-width: 900px) {
+  .evento { grid-template-columns: 1fr; }
+  .evento-cartel { max-width: 420px; }
+}
+@media (max-width: 560px) {
+  .ev-card { grid-template-columns: 1fr; }
+  .ev-cartel { max-width: 240px; }
+}
