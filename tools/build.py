@@ -1110,6 +1110,8 @@ OG_POR_SLUG = {"talleres-navidenos-chalco.html": "images/eventos/talleres-navide
 EV_SLUG = "talleres-navidenos-chalco.html"
 EV_POSTER = "images/eventos/talleres-navidenos-2026.webp"
 EV_LUGAR = "Centro Regional de Cultura de Chalco"
+EV_MAPA = "https://maps.app.goo.gl/RZnwTDKvvpFZt5q9A"
+EV_GEO = (19.263174, -98.8996043)
 EV_FIN = "2026-12-19"
 EV_TALLERES = [
     ("Taller 1", "Tarjetas navideñas", "Viernes 18 de diciembre", "3:00 p. m.", "2026-12-18T15:00:00-06:00",
@@ -1126,7 +1128,8 @@ EVENTOS_POR_SLUG = {EV_SLUG: [
      "startDate": t[4],
      "eventStatus": "https://schema.org/EventScheduled",
      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-     "location": {"@type": "Place", "name": EV_LUGAR,
+     "location": {"@type": "Place", "name": EV_LUGAR, "hasMap": EV_MAPA,
+                  "geo": {"@type": "GeoCoordinates", "latitude": EV_GEO[0], "longitude": EV_GEO[1]},
                   "address": {"@type": "PostalAddress", "addressLocality": "Chalco", "addressRegion": "Estado de México", "addressCountry": "MX"}},
      "image": [f"{SITE_URL}/{EV_POSTER}", f"{SITE_URL}/images/eventos/talleres-navidenos-2026-og.jpg"],
      "isAccessibleForFree": True,
@@ -1156,7 +1159,7 @@ def ev_tarjeta():
   <div class="ev-info">
     {ins}
     <h3>Talleres navideños en Chalco</h3>
-    <p class="ev-datos"><strong>Viernes 18 y sábado 19 de diciembre</strong> · {EV_LUGAR}</p>
+    <p class="ev-datos"><strong>Viernes 18 y sábado 19 de diciembre</strong> · <a href="{EV_MAPA}" target="_blank" rel="noopener">{EV_LUGAR}</a></p>
     <p>Tarjetas navideñas, autómatas navideños y un café de reparación. Actividades navideñas sin costo para vivir la Navidad creando.</p>
     <div class="fila-botones"><a class="boton boton--lleno" href="{EV_SLUG}">Ver los talleres</a></div>
   </div>
@@ -1180,10 +1183,10 @@ page(EV_SLUG, "Talleres navideños",
     <p>Si buscas talleres navideños o actividades navideñas en Chalco, aquí las tienes: tres talleres <strong>sin costo</strong> para crear, aprender y reparar en comunidad, organizados por Fabjardin con el {EV_LUGAR} y el Gobierno del Estado de México.</p>
     <ul class="ev-lista">
       <li><strong>Cuándo:</strong> viernes 18 y sábado 19 de diciembre de 2026</li>
-      <li><strong>Dónde:</strong> {EV_LUGAR}</li>
+      <li><strong>Dónde:</strong> <a href="{EV_MAPA}" target="_blank" rel="noopener">{EV_LUGAR}</a> (ver ubicación en Google Maps)</li>
       <li><strong>Costo:</strong> sin costo</li>
     </ul>
-    <div class="fila-botones"><a class="boton boton--lleno" href="contacto.html">Quiero más informes</a></div>
+    <div class="fila-botones"><a class="boton boton--lleno" href="{EV_MAPA}" target="_blank" rel="noopener">Cómo llegar</a><a class="boton boton--borde" href="contacto.html">Quiero más informes</a></div>
   </div>
 </div>""", "evento")
      + bloque("papel", cabeza("Los tres talleres") + f'<div class="mat-grupos">{_tal}</div>', "talleres")
