@@ -910,3 +910,9 @@ body[data-tono="azul"] .bloque--tinta .panel p { color: var(--suave); }
 
 .prensa-grid:has(.prensa-item:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 960px) { .prensa-grid:has(.prensa-item:nth-child(4):last-child) { grid-template-columns: 1fr; } }
+
+/* Auditoría de contraste (WCAG AA) */
+.prensa-medio { color: var(--suave); }
+.pilares:not(.pilares--3) .pil:nth-child(4) :is(p, li, h3, .pil-n, .pil-link), .pilares--3 .pil:nth-child(5) :is(p, li, h3, .pil-n, .pil-link) { color: var(--noche); }
+#eq-b5 .num { color: var(--noche); }
+#eq-b6 .num, .pilares--3 .pil:nth-child(6) { background: #4a6f9b; }
