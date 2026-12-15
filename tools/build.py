@@ -1129,6 +1129,15 @@ IE_EXTRA = {
 FAQ_POR_SLUG[IE_SLUG] = IE_EXTRA["Innovación y emprendimiento"]["faq"]
 
 
+def lead_resumen(nombre, por_defecto=""):
+    """Las dos primeras frases del resumen, para el encabezado (respuesta directa arriba)."""
+    e = SERV_EXTRA.get(nombre) or IE_EXTRA.get(nombre)
+    if not e:
+        return por_defecto
+    frases = e["resumen"][1].split(". ")
+    return ". ".join(frases[:2]).rstrip(".") + "."
+
+
 def resumen_servicio(nombre):
     e = SERV_EXTRA.get(nombre) or IE_EXTRA.get(nombre)
     if not e:
@@ -1156,8 +1165,7 @@ def pagina_servicio(nombre, i):
     otros = "".join(f'<li><a href="{SEO_SERV[n][0]}">{escape(n)}</a></li>' for n in SEO_SERV if n != nombre)
     page_slug_titles[slug] = tit
     page(slug, h1, desc,
-         hero_int(h1, intro, ['<a href="laboratorio.html">Laboratorio</a>', escape(nombre)], lineal=True)
-         + resumen_servicio(nombre)
+         hero_int(h1, lead_resumen(nombre, intro), ['<a href="laboratorio.html">Laboratorio</a>', escape(nombre)], lineal=True)
          + bloque("papel", '<div class="serv-dos">' + (f'<figure class="serv-foto">{foto("images/servicios/" + archivo, f"{h1}: {nombre} en el laboratorio de fabricación digital de Fabjardin")}</figure>' if archivo else "")
                   + '<div class="serv-col"><h2>Materiales con los que trabajamos</h2>' + puntos(mats)
                   + '</div><div class="serv-col serv-col--2"><h2>Para qué sirve</h2>' + puntos(usos) + '</div></div>', "materiales")
