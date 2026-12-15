@@ -1308,6 +1308,23 @@ EVIDENCIAS = [
 ]
 
 
+# En la prensa: (medio, fecha, título, resumen, enlace)
+PRENSA = [
+    ("Amaqueme", "15 de diciembre de 2021",
+     "Liderazgo: Fab-Lab naciente empresa de Chalco tiene el aval de la mejor universidad de América Latina",
+     "El medio local reseña cómo nació Fabjardin en Chalco, su registro en la red internacional de Fab Labs del MIT y los cursos, asesorías y capacitaciones que ofrece al público.",
+     "https://amaqueme.mx/liderazgo-fab-lab-naciente-empresa-de-chalco-tiene-el-aval-de-la-mejor-universidad-de-america-latina"),
+]
+
+
+def prensa():
+    items = "".join(
+        f'<article class="prensa-item"><p class="prensa-medio">{escape(m)} · {escape(f)}</p><h3>{escape(t)}</h3><p>{escape(d)}</p>'
+        f'<a href="{u}" target="_blank" rel="noopener">Leer la nota en {escape(m)} {FLECHA}</a></article>'
+        for m, f, t, d, u in PRENSA)
+    return f'<div class="prensa"><h3 class="prensa-tit">También hablan de nosotros</h3>{items}</div>'
+
+
 def evidencias():
     sl = ""
     for i, (img, t, d, alt, *ex) in enumerate(EVIDENCIAS, 1):
@@ -1459,7 +1476,7 @@ page("comunidad.html", "Comunidad",
     {panel("Próximamente", "Escríbenos y te avisamos de las próximas actividades abiertas al público.", "Escríbenos", "contacto.html")}</div></div>""", "agenda")
      + bloque("hoja", cabeza("Proyectos", "Más de 2,200 proyectos finalizados, desde maquetas y prototipos hasta productos de emprendedores. Conoce lo que hemos hecho en nuestro informe de actividades.")
               + f'<div class="fila-botones"><a class="boton boton--lleno" href="{IMPACT_REPORT}" target="_blank" rel="noopener">Ver informe de actividades</a></div>', "proyectos")
-     + bloque("papel", cabeza("Noticias") + evidencias(), "noticias")
+     + bloque("papel", cabeza("Noticias") + evidencias() + prensa(), "noticias")
      + llamado("Sé parte de la comunidad", "Colabora, aprende o fabrica con nosotros.", "Contáctanos"))
 
 # Reseñas de Google Maps (capturas reales): (archivo, autor, estrellas, texto para accesibilidad)
@@ -1469,22 +1486,20 @@ RESENAS = [
     ("erik", "Erik Omar Alvarado Alcántara", 5,
      "Excelente atención, jóvenes preparados y capacitados. Muy recomendable si quieren desarrollar sus proyectos."),
     ("anuna", "Anuna", 5,
-     "Me ayudaron a hacer un exhibidor de madera, en corte CNC como el que usan en sus eventos. Ni idea de materiales pero me asesoraron super bien, corrigieron un diseño que me hicieron anteriormente en otro sitio. Buena atención del equipo, un poco lento pero entiendo que tienen mucha actividad. ¡Gracias!"),
+     "Me ayudaron a hacer un exhibidor de madera, en corte CNC como el que usan en sus eventos jeje. Ni idea de materiales pero me asesoraron super bien, corrigieron un diseño que me hicieron anteriormente en otro sitio. Buena atención del equipo, un poco lento pero entiendo que tienen mucha actividad. ¡Gracias!"),
     ("mercedes", "Mercedes Coronado", 5,
      "Muy buen trabajo con mucha calidad y sobre todo el ingeniero es un joven super talentoso"),
 ]
 
 
 def resenas():
-    items = "".join(
-        f'<figure class="res{" on" if i == 0 else ""}">'
-        + foto(f"images/resenas/{f}.webp", f"Reseña de {a} en Google Maps, {n} de 5 estrellas: {t}").replace('loading="lazy"', 'loading="eager"' if i == 0 else 'loading="lazy"')
-        + "</figure>" for i, (f, a, n, t) in enumerate(RESENAS))
-    puntos_ = "".join(f'<button type="button" class="res-p{" on" if i == 0 else ""}" aria-label="Reseña {i + 1}"></button>' for i in range(len(RESENAS)))
+    cards = "".join(
+        f'<figure class="res"><div class="res-est" role="img" aria-label="{n} de 5 estrellas">{"★" * n}</div>'
+        f'<blockquote><p>{escape(t)}</p></blockquote><figcaption>{escape(a)}<span>Reseña en Google Maps</span></figcaption></figure>'
+        for f, a, n, t in RESENAS)
     return (f'<section class="resenas" aria-label="Reseñas en Google Maps"><h2>Lo que dicen de nosotros</h2>'
-            f'<div class="res-pista">{items}</div>'
-            f'<div class="res-pie"><div class="res-puntos">{puntos_}</div>'
-            f'<a href="{CONTACT["maps"]}" target="_blank" rel="noopener">Ver todas en Google Maps</a></div></section>')
+            f'<div class="res-pista">{cards}</div>'
+            f'<div class="res-pie"><a href="{CONTACT["maps"]}" target="_blank" rel="noopener">Ver todas en Google Maps</a></div></section>')
 
 
 # ---- Contacto ----

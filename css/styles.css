@@ -869,3 +869,21 @@ body[data-tono="azul"] .bloque--tinta .panel p { color: var(--suave); }
   .ev-card { grid-template-columns: 1fr; }
   .ev-cartel { max-width: 240px; }
 }
+
+
+/* Reseñas como texto (rastreable por buscadores): cuadrícula de tarjetas */
+.res-pista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; max-width: 980px; margin: 0 auto; justify-items: stretch; align-items: stretch; }
+.res { grid-area: auto; opacity: 1; visibility: visible; display: flex; flex-direction: column; text-align: left; background: #fff; border: 2px solid var(--trazo); border-radius: 22px; padding: 1.3rem 1.4rem; box-shadow: 0 6px 24px rgba(47,65,86,.10); }
+.res blockquote { margin: .5rem 0 .9rem; flex: 1; }
+.res blockquote p { margin: 0; }
+.res figcaption { display: flex; flex-direction: column; gap: .1rem; }
+.res figcaption span { font-weight: 400; font-size: .85rem; color: var(--suave); }
+@media (max-width: 760px) { .res-pista { grid-template-columns: 1fr; } }
+.prensa { margin-top: clamp(1.8rem, 4vw, 2.6rem); }
+.prensa-tit { margin: 0 0 1rem; font-size: 1.5rem; color: var(--tinta); }
+.prensa-item { background: #fff; border: 2px solid var(--trazo); border-radius: 22px; padding: 1.3rem 1.5rem; max-width: 820px; }
+.prensa-item + .prensa-item { margin-top: 1rem; }
+.prensa-medio { margin: 0 0 .4rem; font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--suave); }
+.prensa-item h3 { margin: 0 0 .5rem; font-size: 1.3rem; color: var(--tinta); }
+.prensa-item p { margin: 0 0 .8rem; }
+.prensa-item a { font-weight: 700; color: var(--tinta); }
