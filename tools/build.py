@@ -229,8 +229,11 @@ def redes():
     return f'<nav class="redes" aria-label="Redes sociales">{a}</nav>'
 
 
-def pie():
+def pie(slug=""):
     c = CONTACT
+    zonas = ""
+    if slug != "index.html" and globals().get("ZONAS"):
+        zonas = "<div><h3>Zonas que atendemos</h3><ul>" + "".join(f'<li><a href="{z["slug"]}">{escape(z["nombre"])}</a></li>' for z in ZONAS) + "</ul></div>"
     cols = "".join(f'<li><a href="{h}">{escape(l)}</a></li>' for l, h, _ in NAV)
     return f"""<footer class="pie">
   <div class="contenedor">
@@ -245,6 +248,7 @@ def pie():
         <li><a href="innovacion-y-emprendimiento.html">Innovación y emprendimiento</a></li>
         <li><a href="contacto.html">Solicitar cotización</a></li>
       </ul></div>
+      {zonas}
       <div><h3>Contacto</h3><ul>
         <li><a href="mailto:{c['email']}">{c['email']}</a></li>
         <li><a href="{c['wa']}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al {c['tel_label']}">{c['tel_label']} · WhatsApp</a></li>
@@ -369,7 +373,7 @@ def pagina(slug, titulo, desc, cuerpo, noindex=False):
 <main id="contenido">
 {cuerpo.replace("<!--MOSAICO-->", mosaico(slug))}
 </main>
-{pie()}
+{pie(slug)}
 <a class="wa-flotante" href="{CONTACT["wa"]}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">{WA_ICONO}<span>WhatsApp</span></a>
 <script src="js/config.js?v={VERSION}"></script>
 <script src="js/main.js?v={VERSION}"></script>
@@ -1165,6 +1169,77 @@ def pagina_servicio(nombre, i):
 page_slug_titles = {}
 for _i, _n in enumerate(SEO_SERV, 1):
     pagina_servicio(_n, _i)
+SEO_TITULOS_SERV = page_slug_titles
+
+# ---- Páginas por zona (no se enlazan desde la portada; sí desde el pie y el sitemap) ----
+ZONAS = [
+    {"slug": "fab-lab-valle-de-chalco.html", "nombre": "Valle de Chalco Solidaridad",
+     "title": "Fab Lab y fabricación digital en Valle de Chalco | Fabjardin",
+     "desc": "Fabricación digital para Valle de Chalco Solidaridad: corte láser, vinil, sublimación e impresión 3D, a pocos minutos en Chalco. Desde 1 pieza y con envíos.",
+     "h1": "Fabricación digital para Valle de Chalco Solidaridad",
+     "intro": "Estamos en Chalco, junto a Valle de Chalco Solidaridad: fabricamos lo que tu negocio o proyecto necesita, desde una sola pieza.",
+     "resumen": "Fabjardin es un laboratorio de fabricación digital en Chalco, Estado de México, que atiende a personas, negocios y escuelas de Valle de Chalco Solidaridad. Chalco y Valle de Chalco se comunican por la Avenida Solidaridad. Cortamos y grabamos con láser, cortamos vinil, estampamos con plancha de calor, imprimimos en 3D y mucho más.",
+     "como_llegar": ["Estamos en Chalco de Díaz Covarrubias, el municipio vecino de Valle de Chalco Solidaridad.", "Chalco y Valle de Chalco se comunican por la Avenida Solidaridad.", f"Dirección: {DIR}.", "Si prefieres no venir, hacemos envíos."],
+     "servicios": [("Corte de vinil", "Stickers, rotulación de vitrinas y vehículos, vinil textil para playeras."), ("Sublimación y prensas de calor", "Tazas, playeras y artículos personalizados para tu negocio."), ("Corte láser CO2", "Letreros, displays, empaques y piezas en MDF o acrílico."), ("Impresión 3D de filamento", "Prototipos y piezas funcionales.")],
+     "faq": [("¿Qué tan cerca está Fabjardin de Valle de Chalco?", "Estamos en Chalco de Díaz Covarrubias, municipio vecino. Chalco y Valle de Chalco se comunican por la Avenida Solidaridad."),
+             ("¿Hacen stickers y rotulación para negocios de Valle de Chalco?", "Sí, cortamos stickers, rotulación y vinil textil, desde una pieza hasta series."),
+             ("¿Pueden personalizar tazas y playeras para mi negocio?", "Sí, con sublimación y plancha de calor de 40 × 40 cm, además de plancha para tazas."),
+             ("¿Hacen envíos a Valle de Chalco?", "Sí, hacemos envíos. Al cotizar dinos a dónde lo necesitas."),
+             ("¿Dan talleres en escuelas de Valle de Chalco?", "Colaboramos con escuelas e instituciones para llevar talleres y formación. Cuéntanos qué necesitan.")]},
+    {"slug": "fab-lab-ixtapaluca.html", "nombre": "Ixtapaluca",
+     "title": "Corte láser e impresión 3D cerca de Ixtapaluca | Fabjardin",
+     "desc": "Fabricación digital para Ixtapaluca: corte láser, impresión 3D, router CNC y prototipos en Chalco, por la carretera México-Cuautla. Cotiza desde 1 pieza.",
+     "h1": "Fabricación digital y prototipos para Ixtapaluca",
+     "intro": "Si buscas corte láser, impresión 3D o prototipos cerca de Ixtapaluca, Fabjardin está en Chalco, sobre la ruta México-Cuautla.",
+     "resumen": "Fabjardin es un laboratorio de fabricación digital en Chalco, Estado de México, que atiende a empresas, emprendedores, estudiantes y escuelas de Ixtapaluca. La carretera federal México-Cuautla comunica Ixtapaluca con Chalco. Fabricamos prototipos y piezas con corte láser, impresión 3D, router CNC y electrónica, y asesoramos el proyecto de principio a fin.",
+     "como_llegar": ["Estamos en Chalco de Díaz Covarrubias, al sur de Ixtapaluca.", "Puedes llegar por la carretera federal México-Cuautla.", f"Dirección: {DIR}.", "Si prefieres no venir, hacemos envíos."],
+     "servicios": [("Impresión 3D", "Prototipos, refacciones y piezas funcionales en filamento y en resina."), ("Corte láser CO2", "Piezas, empaques, maquetas y displays en MDF o acrílico."), ("Router CNC", "Muebles, stands y piezas grandes en tableros de hasta 122 × 244 cm."), ("Asesoría técnica", "Te acompañamos de la idea al prototipo y a la serie.")],
+     "faq": [("¿Cómo llego a Fabjardin desde Ixtapaluca?", "Estamos en Chalco de Díaz Covarrubias, y la carretera federal México-Cuautla comunica Ixtapaluca con Chalco. Te compartimos la ubicación por Google Maps."),
+             ("¿Hacen prototipos para empresas y emprendedores de Ixtapaluca?", "Sí. Fabricamos prototipos y series cortas con corte láser, impresión 3D, router CNC y electrónica, y te asesoramos en el proceso."),
+             ("¿Imprimen en 3D piezas por encargo?", "Sí, imprimimos en filamento y en resina, desde una pieza hasta series."),
+             ("¿Hacen envíos a Ixtapaluca?", "Sí, hacemos envíos. Al cotizar dinos a dónde lo necesitas."),
+             ("¿Pueden colaborar con una escuela o institución de Ixtapaluca?", "Sí, colaboramos con escuelas y gobierno con talleres, formación y orientación para emprendedores.")]},
+    {"slug": "fab-lab-amecameca.html", "nombre": "Amecameca",
+     "title": "Fabricación digital para Amecameca y la región | Fabjardin",
+     "desc": "Fabricación digital para Amecameca: router CNC, corte láser, letreros neón y talleres, a pocos kilómetros en Chalco. Cotiza desde 1 pieza; hacemos envíos.",
+     "h1": "Fabricación digital para Amecameca y la región",
+     "intro": "Fabjardin está en Chalco y atiende a Amecameca: muebles, letreros y piezas hechas a la medida, con envíos si no puedes venir.",
+     "resumen": "Fabjardin es un laboratorio de fabricación digital en Chalco, Estado de México, que atiende a negocios, artesanos y escuelas de Amecameca y de la región. Desde Chalco se llega a Amecameca por la carretera México-Cuautla (MEX-115). Hacemos muebles y piezas grandes con router CNC, letreros de neón LED, corte y grabado láser, y damos talleres y mentorías.",
+     "como_llegar": ["Estamos en Chalco de Díaz Covarrubias, rumbo a Amecameca por la carretera México-Cuautla (MEX-115).", f"Dirección: {DIR}.", "Si el viaje te queda lejos, hacemos envíos de tus piezas.", "Para talleres y formaciones podemos coordinarnos con tu escuela o institución."],
+     "servicios": [("Router CNC", "Muebles, estantes y piezas de madera, con cama de 122 × 244 cm."), ("Letreros neón y electrónica", "Letreros LED para interior y exterior, y proyectos con Arduino o ESP32."), ("Corte y grabado láser", "Regalos, señalización y piezas personalizadas."), ("Talleres y mentorías", "Formación práctica para estudiantes y emprendedores.")],
+     "faq": [("¿Atienden a clientes de Amecameca?", "Sí. Estamos en Chalco y atendemos a Amecameca y a la región, con envíos si prefieres no venir."),
+             ("¿Pueden hacer muebles o piezas grandes para Amecameca?", "Sí, con el router CNC trabajamos hoja completa de 122 × 244 cm en madera, MDF, aluminio y plásticos."),
+             ("¿Hacen letreros luminosos para negocios de Amecameca?", "Sí, hacemos letreros de neón LED, letras 3D iluminadas y logos en acrílico con LED, para interior y exterior."),
+             ("¿Hacen envíos a Amecameca?", "Sí, hacemos envíos. Al cotizar dinos a dónde lo necesitas."),
+             ("¿Dan talleres o mentorías para emprendedores de la región?", "Sí. Damos mentorías, talleres y formaciones, y colaboramos con escuelas y gobierno.")]},
+    {"slug": "fab-lab-tlalmanalco.html", "nombre": "Tlalmanalco",
+     "title": "Grabado láser, UV y regalos personalizados en Tlalmanalco | Fabjardin",
+     "desc": "Fabricación digital para Tlalmanalco: grabado láser y UV, regalos personalizados, artesanías y piezas a medida, en Chalco. Desde 1 pieza y con envíos.",
+     "h1": "Grabado, regalos personalizados y piezas a medida para Tlalmanalco",
+     "intro": "Fabjardin está en Chalco y atiende a Tlalmanalco: grabado láser y UV, regalos y piezas hechas a la medida de tu proyecto.",
+     "resumen": "Fabjardin es un laboratorio de fabricación digital en Chalco, Estado de México, que atiende a artesanos, negocios y escuelas de Tlalmanalco. Desde Chalco, la carretera México-Cuautla (MEX-115) lleva hacia Amecameca y pasa por la zona de Tlalmanalco. Grabamos con láser y con UV, personalizamos regalos, digitalizamos y reproducimos piezas, y fabricamos desde una sola pieza.",
+     "como_llegar": ["Estamos en Chalco de Díaz Covarrubias, rumbo a Tlalmanalco por la carretera México-Cuautla (MEX-115).", f"Dirección: {DIR}.", "Si prefieres no venir, hacemos envíos.", "Te compartimos la ubicación por Google Maps."],
+     "servicios": [("Grabado láser UV", "Marcado de alto detalle en vidrio, cerámica, metales, plásticos y cuero."), ("Corte y grabado láser CO2", "Regalos, cajas, displays y piezas en madera y acrílico."), ("Sublimación y prensas de calor", "Tazas, playeras y artículos personalizados."), ("Escáner y diseño", "Para reproducir piezas y artesanías: asesoría técnica y vectorización.")],
+     "faq": [("¿Atienden a clientes de Tlalmanalco?", "Sí. Estamos en Chalco y atendemos a Tlalmanalco, con envíos si prefieres no venir."),
+             ("¿Pueden grabar regalos personalizados?", "Sí, grabamos con láser y con UV en madera, acrílico, vidrio, cerámica, metales y más, desde una pieza."),
+             ("¿Pueden ayudar a artesanos a reproducir o mejorar sus piezas?", "Sí. Te asesoramos, vectorizamos o diseñamos tu pieza y la fabricamos en nuestro laboratorio."),
+             ("¿Hacen envíos a Tlalmanalco?", "Sí, hacemos envíos. Al cotizar dinos a dónde lo necesitas."),
+             ("¿Cuánto tarda un pedido?", "Lo habitual es de 3 a 5 días, según la complejidad y la cantidad; el precio depende del proyecto.")]},
+]
+for _z in ZONAS:
+    FAQ_POR_SLUG[_z["slug"]] = _z["faq"]
+    _otros = "".join(f'<li><a href="{o["slug"]}">{escape(o["nombre"])}</a></li>' for o in ZONAS if o is not _z)
+    _cards = "".join(f'<div class="mat-grupo mat-grupo--{i}"><h3>{escape(t)}</h3><p>{escape(d)}</p></div>' for i, (t, d) in enumerate(_z["servicios"], 1))
+    _fq = "".join(f'<details class="faq-item"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q, a in _z["faq"])
+    page(_z["slug"], _z["h1"], _z["desc"],
+         hero_int(_z["h1"], _z["intro"], [escape(_z["nombre"])], lineal=True)
+         + bloque("hoja", f'<div class="resumen"><h2>En resumen</h2><p>{escape(_z["resumen"])}</p></div>', "resumen")
+         + bloque("papel", cabeza("Servicios para " + _z["nombre"]) + f'<div class="mat-grupos">{_cards}</div>', "servicios")
+         + bloque("hoja", cabeza("Cómo llegar y cómo trabajamos") + puntos(_z["como_llegar"]), "como-llegar")
+         + bloque("papel", cabeza("Preguntas frecuentes") + f'<div class="faq">{_fq}</div>', "preguntas")
+         + bloque("hoja", cabeza("Otras zonas que atendemos") + f'<ul class="otros-serv">{_otros}</ul>', "otras-zonas")
+         + llamado("¿Cotizamos tu proyecto?", "", "Solicitar cotización", cot()))
+    page_slug_titles[_z["slug"]] = _z["title"]
 SEO_TITULOS_SERV = page_slug_titles
 
 # ---- Innovación ----
