@@ -48,7 +48,7 @@ NAV = [
     ("Educación", "educacion.html", [
         ("Talleres y cursos", "educacion.html#talleres"), ("Instituciones", "educacion.html#instituciones")]),
     ("Comunidad", "comunidad.html", [
-        ("Eventos y agenda", "comunidad.html#agenda"), ("Proyectos", "comunidad.html#proyectos"), ("Noticias", "comunidad.html#noticias")]),
+        ("Eventos y agenda", "comunidad.html#agenda"), ("Noticias", "comunidad.html#noticias")]),
 ]
 NAV_CTA = ("Hablemos", "contacto.html")
 
@@ -1492,9 +1492,6 @@ page("comunidad.html", "Comunidad",
      + bloque("papel", cabeza("Eventos y agenda", "Talleres, jornadas abiertas y encuentros con la comunidad.")
               + ev_tarjeta()
               + panel("Próximamente", "Escríbenos y te avisamos de las próximas actividades abiertas al público.", "Escríbenos", "contacto.html"), "agenda")
-     + bloque("tinta", cabeza("Proyectos", "Desde maquetas y prototipos hasta productos de emprendedores. Conoce lo que hemos hecho en nuestro informe de actividades.")
-              + impacto_frase()
-              + f'<div class="fila-botones"><a class="boton boton--lima" href="{IMPACT_REPORT}" target="_blank" rel="noopener">Ver informe de actividades</a></div>', "proyectos")
      + bloque("papel", cabeza("Noticias") + evidencias() + prensa(), "noticias")
      + llamado("Sé parte de la comunidad", "Colabora, aprende o fabrica con nosotros.", "Contáctanos"))
 
