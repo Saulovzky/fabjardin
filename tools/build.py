@@ -1213,7 +1213,7 @@ ZONAS = [
              ("¿Hacen envíos a Amecameca?", "Sí, hacemos envíos. Al cotizar dinos a dónde lo necesitas."),
              ("¿Dan talleres o mentorías para emprendedores de la región?", "Sí. Damos mentorías, talleres y formaciones, y colaboramos con escuelas y gobierno.")]},
     {"slug": "fab-lab-tlalmanalco.html", "nombre": "Tlalmanalco",
-     "title": "Grabado láser, UV y regalos personalizados en Tlalmanalco | Fabjardin",
+     "title": "Grabado láser y regalos personalizados en Tlalmanalco",
      "desc": "Fabricación digital para Tlalmanalco: grabado láser y UV, regalos personalizados, artesanías y piezas a medida, en Chalco. Desde 1 pieza y con envíos.",
      "h1": "Grabado, regalos personalizados y piezas a medida para Tlalmanalco",
      "intro": "Fabjardin está en Chalco y atiende a Tlalmanalco: grabado láser y UV, regalos y piezas hechas a la medida de tu proyecto.",
