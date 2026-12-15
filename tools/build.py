@@ -1018,13 +1018,13 @@ SERV_EXTRA = {
     "Circuitos": {
         "resumen": ("En resumen",
             "Fabjardin fabrica letreros de neón LED, letras 3D con iluminación y logos en acrílico con LED en Chalco, Estado de México, y desarrolla electrónica a medida: diseño y fabricación de PCB, proyectos con Arduino, ESP32 y otros microcontroladores, motores y movimiento, e iluminación LED con control. "
-            "Integramos la electrónica a tus proyectos de corte láser, impresión 3D y router CNC. Trabajamos desde una sola pieza hasta series. Aceptamos cualquier archivo vectorial (SVG, DXF, AI, PDF) para tu logo y, si no tienes diseño, lo vectorizamos y lo diseñamos contigo. "
+            "Hacemos letreros para interior y para exterior, y no tenemos un tamaño máximo: vemos la manera de fabricar el que necesitas. Integramos la electrónica a tus proyectos de corte láser, impresión 3D y router CNC. Trabajamos desde una sola pieza hasta series. Aceptamos cualquier archivo vectorial (SVG, DXF, AI, PDF) para tu logo y, si no tienes diseño, lo vectorizamos y lo diseñamos contigo. "
             "La entrega típica es de 3 a 5 días, según la complejidad y la cantidad; el precio depende de cada proyecto. También hacemos envíos."),
         "titulo_mat": "Qué fabricamos",
         "grupos": [
             ("Letreros y logos luminosos", ["Letreros de neón LED flex", "Letras 3D con iluminación", "Logos en acrílico con LED", "Iluminación para bases de pastel, vitrinas y maquetas"]),
             ("Electrónica a medida", ["Diseño y fabricación de PCB", "Arduino, ESP32 y otros microcontroladores", "Motores y movimiento: servos, motores a pasos y autómatas", "Iluminación LED y control: RGB, sensores y controladores"]),
-            ("Qué tener en cuenta", ["Proyectos nuevos y a medida; reparación solo en ciertos casos", "Integramos la electrónica con piezas cortadas en láser, impresas en 3D o hechas en router CNC", "Cuéntanos el tamaño, el lugar de uso y el diseño, y te cotizamos", "Desde 1 pieza hasta series"]),
+            ("Qué tener en cuenta", ["Proyectos nuevos y a medida; reparación solo en ciertos casos", "Integramos la electrónica con piezas cortadas en láser, impresas en 3D o hechas en router CNC", "Letreros para interior y exterior", "Sin tamaño máximo: vemos la manera de fabricar el que necesitas", "Cuéntanos el tamaño, el lugar de uso y el diseño, y te cotizamos", "Desde 1 pieza hasta series"]),
         ],
         "nota": "Cuéntanos qué quieres iluminar o automatizar, dónde lo usarás y qué tamaño necesitas; te decimos qué solución conviene y te cotizamos.",
         "pasos": [
@@ -1036,6 +1036,8 @@ SERV_EXTRA = {
         "faq": [
             ("¿Qué tipos de letreros neón hacen?", "Letreros de neón LED flex, letras 3D con iluminación y logos en acrílico con LED, a partir de tu logo o diseño."),
             ("¿El neón LED es lo mismo que el neón de vidrio?", "No. El neón LED usa tira flexible de silicón con LED y funciona con bajo voltaje, normalmente 12 o 24 V de corriente directa. El neón de vidrio es tubo con gas y alto voltaje. Nosotros trabajamos con neón LED."),
+            ("¿Qué tamaño máximo de letrero pueden hacer?", "No tenemos un tamaño máximo: vemos la manera de fabricar el que necesitas. Cuéntanos las medidas y te decimos cómo lo resolvemos."),
+            ("¿Los letreros sirven para exterior?", "Sí, hacemos letreros para interior y para exterior. Dinos dónde lo vas a instalar para elegir los materiales adecuados."),
             ("¿Pueden hacer un letrero con mi logo?", "Sí. Vectorizamos tu logo si hace falta, diseñamos el letrero y lo fabricamos con neón LED, letras 3D iluminadas o acrílico con LED."),
             ("¿Hacen diseño y fabricación de PCB?", "Sí, diseñamos y fabricamos circuitos impresos (PCB) para tu proyecto."),
             ("¿Programan Arduino y ESP32?", "Sí, desarrollamos proyectos con Arduino, ESP32 y otros microcontroladores, incluyendo sensores, control de luces y automatización."),
@@ -1043,7 +1045,7 @@ SERV_EXTRA = {
             ("¿Pueden iluminar un producto o una maqueta?", "Sí, integramos iluminación LED con control de color, brillo y sensores."),
             ("¿Reparan equipos electrónicos?", "Trabajamos principalmente proyectos nuevos y a medida. La reparación la valoramos solo en ciertos casos; cuéntanos tu equipo y te decimos."),
             ("¿Qué archivos necesito para un letrero?", "Cualquier archivo vectorial, como SVG, DXF, AI o PDF. Si solo tienes una imagen, la vectorizamos."),
-            ("¿Cuánto tarda mi pedido?", "De 3 a 5 días, según la complejidad y la cantidad del proyecto."),
+            ("¿Cuánto tarda mi pedido?", "Depende del proyecto; lo habitual es de 3 a 5 días, según la complejidad y la cantidad."),
             ("¿Cuánto cuesta un letrero neón o un proyecto de electrónica?", "Depende del proyecto: tamaño, materiales, electrónica, cantidad y diseño. Cuéntanos tu idea y te enviamos una cotización."),
             ("¿Hacen envíos?", "Sí, hacemos envíos. Al cotizar dinos a dónde lo necesitas."),
             ("¿Dónde hacen letreros neón y electrónica en Chalco?", f"En nuestro laboratorio: {DIR}."),
