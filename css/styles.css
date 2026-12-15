@@ -916,3 +916,5 @@ body[data-tono="azul"] .bloque--tinta .panel p { color: var(--suave); }
 .pilares:not(.pilares--3) .pil:nth-child(4) :is(p, li, h3, .pil-n, .pil-link), .pilares--3 .pil:nth-child(5) :is(p, li, h3, .pil-n, .pil-link) { color: var(--noche); }
 #eq-b5 .num { color: var(--noche); }
 #eq-b6 .num, .pilares--3 .pil:nth-child(6) { background: #4a6f9b; }
+.dif:nth-child(4) :is(p, h3) { color: var(--noche); }
+.dif:nth-child(5) { background: #4a6f9b; }
