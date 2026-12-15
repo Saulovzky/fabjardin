@@ -764,12 +764,12 @@ SEO_SERV = {
         ["Objetos reales"],
         ["Crear el plano de una pieza rota o antigua para hacer un repuesto", "Digitalizar artesanías", "Personalización médica a partir de partes del cuerpo"]),
     "Asesoría y diseño": ("modelado-3d-y-cad-chalco.html",
-        "Modelado 3D, CAD y vectorización en Chalco | Fabjardin",
-        "Asesoría y diseño en Chalco: modelado 3D y CAD, vectorización, prototipado y consultoría para desarrollo de producto. Revisamos tu proyecto contigo.",
-        "Modelado 3D, CAD y vectorización en Chalco",
-        "Más que máquinas: revisamos contigo tu proyecto y te sugerimos el mejor camino.",
-        ["Tu idea", "Tus archivos"],
-        ["Prototipado", "Modelado 3D y CAD", "Vectorización", "Consultoría para desarrollo de producto"]),
+        "Asesoría técnica y diseño de producto en Chalco | Fabjardin",
+        "Asesoría técnica en Chalco para todo tu proyecto: de la idea al prototipo y la fabricación. Diseño, modelado 3D, CAD, vectorización, materiales y procesos.",
+        "Asesoría técnica y diseño de producto en Chalco",
+        "Más que máquinas: revisamos contigo tu proyecto y te acompañamos en todo el proceso, de la idea a la pieza terminada.",
+        ["Tu idea", "Tus archivos", "Tu prototipo"],
+        ["Asesoría técnica en todo el proceso", "Prototipado", "Modelado 3D y CAD", "Vectorización", "Consultoría para desarrollo de producto"]),
 }
 SERV_SLUGS = {v[0] for v in SEO_SERV.values()}
 
@@ -1049,6 +1049,39 @@ SERV_EXTRA = {
             ("¿Cuánto cuesta un letrero neón o un proyecto de electrónica?", "Depende del proyecto: tamaño, materiales, electrónica, cantidad y diseño. Cuéntanos tu idea y te enviamos una cotización."),
             ("¿Hacen envíos?", "Sí, hacemos envíos. Al cotizar dinos a dónde lo necesitas."),
             ("¿Dónde hacen letreros neón y electrónica en Chalco?", f"En nuestro laboratorio: {DIR}."),
+        ],
+    },
+    "Asesoría y diseño": {
+        "resumen": ("En resumen",
+            "Fabjardin ofrece asesoría técnica en Chalco, Estado de México, para acompañarte en todo el proceso de tu proyecto: desde la idea hasta la pieza terminada o el producto listo para fabricar en serie. "
+            "Revisamos contigo qué quieres lograr, te recomendamos los materiales y los procesos más convenientes (corte láser, router CNC, impresión 3D, corte de vinil, electrónica y más), diseñamos o vectorizamos lo que haga falta, fabricamos prototipos y los probamos contigo hasta que funcionen. "
+            "Te ayudamos con lo que necesites, desde una duda puntual hasta el desarrollo completo de un producto. Trabajamos desde una sola pieza hasta series. El alcance y el precio dependen de cada proyecto. También hacemos envíos."),
+        "titulo_mat": "Cómo te asesoramos",
+        "grupos": [
+            ("Todo el proceso", ["Idea y definición: qué problema resuelves y para quién", "Diseño: modelado 3D, CAD y vectorización", "Selección de materiales y procesos de fabricación", "Prototipado rápido y pruebas", "Mejoras y ajustes del diseño", "Preparación para fabricar una pieza, un lote o una serie"]),
+            ("En qué te ayudamos", ["Elegir el proceso adecuado: láser, router CNC, impresión 3D, vinil o una combinación", "Revisar tus archivos y dejarlos listos para fabricar", "Hacer más simple o más económico tu diseño", "Integrar iluminación, motores y electrónica", "Pasar de un prototipo a una serie", "Resolver cualquier duda técnica de tu proyecto"]),
+            ("Qué tener en cuenta", ["Puedes llegar con una idea, un dibujo, un archivo o un prototipo", "Te acompañamos solo en la etapa que necesites o en todo el proceso", "Fabricamos en nuestro laboratorio: no tienes que buscar a otros proveedores", "Desde 1 pieza hasta series"]),
+        ],
+        "nota": "No necesitas llegar con un diseño terminado. Cuéntanos tu idea o tu problema y te decimos por dónde empezar.",
+        "pasos": [
+            ("Nos cuentas tu proyecto", "Puede ser una idea, un dibujo, un archivo o un prototipo. Revisamos contigo qué quieres lograr."),
+            ("Definimos el mejor camino", "Te recomendamos materiales, procesos y alcance, y te cotizamos. El precio depende del proyecto."),
+            ("Diseñamos, prototipamos y probamos", "Modelamos, vectorizamos y fabricamos prototipos; los probamos contigo y ajustamos el diseño."),
+            ("Fabricamos y entregamos", "Producimos tu pieza, lote o serie en nuestro laboratorio. Lo recoges en Chalco o te lo enviamos."),
+        ],
+        "faq": [
+            ("¿Qué incluye la asesoría técnica?", "Te acompañamos en todo el proceso de tu proyecto: definir la idea, diseñar, elegir materiales y procesos, prototipar, probar y fabricar. Puedes pedir solo la etapa que necesites."),
+            ("¿Necesito tener un diseño para empezar?", "No. Puedes llegar con una idea, un dibujo, un archivo o un prototipo, y partimos de ahí."),
+            ("¿Me ayudan a elegir el material y el proceso de fabricación?", "Sí. Según tu proyecto te recomendamos si conviene corte láser, router CNC, impresión 3D, corte de vinil o una combinación, y con qué material."),
+            ("¿Hacen modelado 3D y CAD?", "Sí, modelamos en 3D y en CAD las piezas que necesites, y también vectorizamos logotipos e imágenes para corte y grabado."),
+            ("¿Pueden hacer un prototipo de mi idea?", "Sí. Fabricamos prototipos en nuestro laboratorio, los probamos contigo y ajustamos el diseño hasta que funcione."),
+            ("¿Pueden ayudarme a pasar de un prototipo a una serie?", "Sí. Te ayudamos a preparar el diseño, elegir el proceso y fabricar desde una pieza hasta series."),
+            ("¿Integran electrónica en mi proyecto?", "Sí. Integramos iluminación, motores, sensores y electrónica con Arduino o ESP32 a tu diseño."),
+            ("¿Revisan mis archivos antes de fabricar?", "Sí, revisamos tus archivos y los dejamos listos para fabricar. Aceptamos cualquier archivo vectorial (SVG, DXF, AI, PDF)."),
+            ("¿Cuánto cuesta la asesoría?", "Depende del alcance del proyecto y de las etapas que necesites. Cuéntanos tu idea y te enviamos una cotización."),
+            ("¿Cuánto tiempo toma?", "Depende del proyecto. Cuando se trata de fabricar, lo habitual es de 3 a 5 días según la complejidad y la cantidad."),
+            ("¿Hacen envíos?", "Sí, hacemos envíos. Al cotizar dinos a dónde lo necesitas."),
+            ("¿Dónde pueden asesorarme en Chalco?", f"En nuestro laboratorio: {DIR}."),
         ],
     },
 }
