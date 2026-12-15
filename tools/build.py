@@ -737,17 +737,17 @@ SEO_SERV = {
         ["Miniaturas", "Joyería", "Modelismo", "Piezas con detalles finos"]),
     "Router CNC": ("router-cnc-chalco.html",
         "Router CNC en madera, MDF y aluminio en Chalco | Fabjardin",
-        "Router CNC en Chalco: cama completa de 122 × 244 cm en madera, MDF, aluminio y plásticos. Desde 1 pieza, entrega en 3 a 5 días y envíos.",
+        "Router CNC en Chalco: corte y tallado 2.5D en cama de 122 × 244 cm, madera, MDF, aluminio y plásticos. Desde 1 pieza y con envíos.",
         "Router CNC en Chalco",
         "Cortamos tableros completos de 122 × 244 cm con router CNC para muebles, stands y piezas de gran formato.",
         ["Madera, MDF y triplay", "OSB y aglomerado", "Aluminio", "Acrílico, PVC y HDPE", "Plásticos de ingeniería", "Espumas rígidas"],
         ["Mobiliario: sillas, mesas y estanterías", "Stands para ferias", "Estructuras paramétricas", "Moldes grandes"]),
     "Corte de vinil": ("corte-de-vinil-chalco.html",
         "Corte de vinil, stickers y rotulación en Chalco | Fabjardin",
-        "Corte de vinil en Chalco: adhesivo, textil, reflejante y cobre adhesivo, hasta 60 cm de ancho. Desde 1 pieza, entrega en 3 a 5 días y envíos.",
+        "Corte de vinil en Chalco: adhesivo, textil, reflectante, papel y cobre adhesivo, hasta 60 cm de ancho. Desde 1 pieza, entrega en 3 a 5 días y envíos.",
         "Corte de vinil y rotulación en Chalco",
         "Cortamos vinil adhesivo, vinil textil y cobre adhesivo, y también dibujamos con bolígrafo en gran formato.",
-        ["Vinil adhesivo y textil", "Vinil reflejante y esmerilado", "Cobre adhesivo", "Papel y cartulina", "Acetato, mylar y foami"],
+        ["Vinil adhesivo y textil", "Vinil reflectante y esmerilado", "Cobre adhesivo", "Papel y cartulina", "Acetato, mylar y foami"],
         ["Stickers", "Rotulación de ventanas", "Vinil textil para estampar camisetas", "Circuitos flexibles de cobre"]),
     "Circuitos": ("letreros-neon-y-electronica-chalco.html",
         "Letreros neón y electrónica en Chalco | Fabjardin",
@@ -948,13 +948,13 @@ SERV_EXTRA = {
     },
     "Router CNC": {
         "resumen": ("En resumen",
-            "Fabjardin ofrece corte y fresado con router CNC en Chalco, Estado de México. Trabajamos con cama completa de 122 × 244 cm (hoja completa) en madera, MDF, triplay, aluminio y plásticos. "
-            "En madera cortamos tableros de hasta 25 mm, que es el grosor máximo al que se fabrican las hojas, y también material de mayor altura. Trabajamos desde una sola pieza hasta series. "
+            "Fabjardin ofrece corte y fresado con router CNC en Chalco, Estado de México. Trabajamos con cama completa de 122 × 244 cm (hoja completa) y hasta 25 cm de altura en el eje Z, en madera, MDF, triplay, aluminio y plásticos. "
+            "Además de cortar, hacemos tallado CNC en 2.5D: relieves, vaciados y grabados con profundidad. En madera cortamos tableros de hasta 25 mm, que es el grosor máximo al que se fabrican las hojas, y también material de mayor altura. Trabajamos desde una sola pieza hasta series. "
             "Aceptamos cualquier archivo vectorial (SVG, DXF, AI, PDF) y, si no tienes diseño, lo vectorizamos y lo diseñamos contigo. La entrega típica es de 3 a 5 días, según la complejidad y la cantidad; el precio depende de cada proyecto. También hacemos envíos."),
         "grupos": [
             ("Madera y tableros", ["Madera sólida", "MDF", "Triplay", "OSB", "Aglomerado y tableros de fibra"]),
             ("Aluminio, plásticos y espumas", ["Aluminio", "Acrílico", "PVC", "HDPE", "ABS y policarbonato", "Plásticos de ingeniería, como Delrin (POM)", "Espumas rígidas, como el poliestireno extruido"]),
-            ("Qué tener en cuenta", ["Cama completa de 122 × 244 cm: cortamos la hoja completa", "Madera: tableros de hasta 25 mm, el grosor máximo al que se fabrican las hojas, y también material de mayor altura", "Corte de piezas, vaciados y grabado en relieve", "Desde 1 pieza hasta series"]),
+            ("Qué tener en cuenta", ["Cama completa de 122 × 244 cm: cortamos la hoja completa", "Altura de trabajo: hasta 25 cm en el eje Z", "Madera: tableros de hasta 25 mm, el grosor máximo al que se fabrican las hojas, y también material de mayor altura", "Corte de piezas y tallado CNC en 2.5D: relieves, vaciados y grabado con profundidad", "Desde 1 pieza hasta series"]),
         ],
         "nota": "Cuéntanos qué material usarás y su grosor y te confirmamos antes de cotizar, sobre todo para aluminio y plásticos. Si dudas de un material, pregúntanos.",
         "pasos": [
@@ -965,7 +965,9 @@ SERV_EXTRA = {
         ],
         "faq": [
             ("¿Qué tamaño máximo pueden cortar con el router CNC?", "Trabajamos con cama completa de 122 × 244 cm, es decir, hoja completa."),
-            ("¿Qué grosor de madera pueden cortar?", "Tableros de hasta 25 mm, que es el grosor máximo al que se fabrican las hojas, y también cortamos material de mayor altura. Cuéntanos tu material y lo confirmamos."),
+            ("¿Qué grosor de madera pueden cortar?", "Tableros de hasta 25 mm, que es el grosor máximo al que se fabrican las hojas. También cortamos material de mayor altura: nuestro router levanta hasta 25 cm en el eje Z. Cuéntanos tu material y lo confirmamos."),
+            ("¿Qué altura máxima de material admite el router?", "El router CNC levanta hasta 25 cm de altura en el eje Z, por lo que podemos trabajar bloques y piezas gruesas, además de tableros."),
+            ("¿Hacen tallado CNC en 2.5D?", "Sí. Además de cortar, hacemos tallado CNC en 2.5D: relieves, letras en bajorrelieve, vaciados y grabados con profundidad sobre madera y otros materiales."),
             ("¿Qué materiales pueden cortar con el router CNC?", "Madera sólida, MDF, triplay, OSB y aglomerado, además de aluminio y plásticos como acrílico, PVC, HDPE, ABS, policarbonato y Delrin, y espumas rígidas."),
             ("¿Pueden cortar aluminio?", "Sí, trabajamos aluminio y plásticos. Dinos el grosor de tu material y te confirmamos antes de cotizar."),
             ("¿Qué diferencia hay entre el router CNC y el corte láser?", "El router CNC corta con una fresa que retira material: permite piezas grandes, materiales más gruesos, vaciados y aluminio. El láser corta y graba con luz, y destaca en detalle fino sobre materiales delgados."),
@@ -980,15 +982,15 @@ SERV_EXTRA = {
     },
     "Corte de vinil": {
         "resumen": ("En resumen",
-            "Fabjardin ofrece corte de vinil, stickers y rotulación en Chalco, Estado de México. Nuestro plotter de corte trabaja con material de hasta 60 cm de ancho y corta vinil adhesivo, vinil textil, cobre adhesivo y todo lo que se pueda cortar con un plotter, como papel, cartulina, acetato y foami. "
+            "Fabjardin ofrece corte de vinil, stickers y rotulación en Chalco, Estado de México. Nuestro plotter de corte trabaja con material de hasta 60 cm de ancho y corta vinil adhesivo, vinil textil (termotransferible), vinil reflectante, esmerilado, metalizado y holográfico, además de papel, cartulina, acetato, mylar, foami, imán delgado y cobre adhesivo para circuitos flexibles. "
             "También dibujamos con bolígrafo en gran formato. Trabajamos desde una sola pieza hasta series. Aceptamos cualquier archivo vectorial (SVG, DXF, AI, PDF) y, si no tienes diseño, lo vectorizamos y lo diseñamos contigo. "
             "La entrega típica es de 3 a 5 días, según la complejidad y la cantidad; el precio depende de cada proyecto. También hacemos envíos."),
         "grupos": [
-            ("Vinil", ["Vinil adhesivo, para ventanas, rótulos y superficies lisas", "Vinil textil, para camisetas, ropa deportiva y bolsas", "Vinil reflejante", "Vinil esmerilado, con efecto de vidrio", "Vinil metalizado y holográfico"]),
-            ("Otros materiales", ["Cobre adhesivo, para circuitos flexibles", "Papel y cartulina", "Papel adhesivo y etiquetas", "Acetato y mylar, para plantillas y stencils", "Foami y fieltro", "Imán delgado"]),
-            ("Qué tener en cuenta", ["Material de hasta 60 cm de ancho", "Cortamos materiales delgados; para piezas gruesas usamos láser o router CNC", "También dibujamos con bolígrafo en gran formato", "Desde 1 pieza hasta series"]),
+            ("Vinil", ["Vinil adhesivo, para ventanas, rótulos, vehículos y superficies lisas", "Vinil textil o termotransferible, para camisetas, ropa deportiva y bolsas", "Vinil reflectante y fluorescente", "Vinil esmerilado, con efecto de vidrio", "Vinil metalizado (oro y plata) y holográfico", "Vinil para máscaras, stencils y sandblast"]),
+            ("Papel, plásticos y otros", ["Papel y cartulina, para empaques, invitaciones y manualidades", "Papel adhesivo y etiquetas", "Cartoncillo y cartón delgado", "Acetato, mylar y láminas plásticas delgadas, para plantillas y stencils", "Foami (goma EVA) y fieltro", "Imán delgado", "Cobre adhesivo, para circuitos flexibles", "Plantillas para strass (rhinestones)"]),
+            ("Qué tener en cuenta", ["Material de hasta 60 cm de ancho", "Un plotter corta materiales delgados; para piezas gruesas usamos láser o router CNC", "También dibujamos con bolígrafo en gran formato", "Si dudas de un material, lo probamos antes de cotizar", "Desde 1 pieza hasta series"]),
         ],
-        "nota": "Cortamos todo lo que un plotter pueda cortar. Si dudas de un material, pregúntanos y lo probamos antes de cotizar.",
+        "nota": "Un plotter de corte funciona con materiales delgados y flexibles. Si tienes un material distinto o dudas del grosor, cuéntanos y lo probamos antes de cotizar.",
         "pasos": [
             ("Nos envías tu archivo o tu idea", "Acepta cualquier archivo vectorial (SVG, DXF, AI, PDF). Si no lo tienes, lo vectorizamos y diseñamos contigo."),
             ("Te cotizamos", "El precio depende del material, el tamaño, la cantidad y la complejidad del proyecto. Trabajamos desde una pieza hasta series."),
@@ -997,14 +999,16 @@ SERV_EXTRA = {
         ],
         "faq": [
             ("¿Qué ancho máximo pueden cortar?", "Nuestro plotter de corte trabaja con material de hasta 60 cm de ancho."),
-            ("¿Qué materiales pueden cortar con el plotter?", "Vinil adhesivo, vinil textil, vinil reflejante, esmerilado, metalizado y holográfico, cobre adhesivo, papel, cartulina, papel adhesivo, acetato, mylar, foami, fieltro e imán delgado. Cortamos todo lo que se pueda cortar con un plotter."),
+            ("¿Qué materiales pueden cortar con el plotter?", "Vinil adhesivo, textil, reflectante, fluorescente, esmerilado, metalizado y holográfico; papel, cartulina, papel adhesivo, cartoncillo, acetato, mylar, foami, fieltro, imán delgado y cobre adhesivo."),
             ("¿Qué diferencia hay entre vinil adhesivo y vinil textil?", "El vinil adhesivo se pega sobre superficies lisas, como ventanas, rótulos o vehículos. El vinil textil se aplica con calor sobre tela, por ejemplo en camisetas, ropa deportiva y bolsas."),
             ("¿Pueden estampar mi playera con vinil textil?", "Sí. Cortamos el vinil textil y lo estampamos con nuestra plancha de calor de 40 × 40 cm."),
             ("¿Hacen rotulación de ventanas y stickers?", "Sí, cortamos stickers y rotulación para ventanas en vinil adhesivo, desde una pieza hasta series."),
+            ("¿Pueden hacer plantillas y stencils?", "Sí, cortamos plantillas en acetato, mylar y vinil para pintar, grabar o proteger una superficie."),
             ("¿Cortan cobre adhesivo para circuitos?", "Sí, cortamos cobre adhesivo para hacer circuitos flexibles."),
             ("¿Pueden dibujar con bolígrafo en gran formato?", "Sí, además de cortar, el plotter dibuja con bolígrafo en gran formato."),
             ("¿Qué archivos necesito para cortar?", "Cualquier archivo vectorial, como SVG, DXF, AI o PDF."),
             ("No tengo diseño, ¿pueden hacerlo?", "Sí. Vectorizamos tu imagen o logotipo y diseñamos la pieza contigo, desde una idea hasta el archivo listo para cortar."),
+            ("¿Qué pasa si mi material es grueso?", "El plotter corta materiales delgados. Para piezas más gruesas, como madera o acrílico, usamos el corte láser o el router CNC."),
             ("¿Cuánto tarda mi pedido?", "De 3 a 5 días, según la complejidad y la cantidad del proyecto."),
             ("¿Cuánto cuesta el corte de vinil?", "Depende del proyecto: material, tamaño, cantidad, complejidad y si necesita diseño. Cuéntanos tu idea y te enviamos una cotización."),
             ("¿Hacen envíos?", "Sí, hacemos envíos. Al cotizar dinos a dónde lo necesitas."),
