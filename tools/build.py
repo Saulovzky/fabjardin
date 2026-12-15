@@ -1314,13 +1314,21 @@ PRENSA = [
      "Liderazgo: Fab-Lab naciente empresa de Chalco tiene el aval de la mejor universidad de América Latina",
      "El medio local reseña cómo nació Fabjardin en Chalco, su registro en la red internacional de Fab Labs del MIT y los cursos, asesorías y capacitaciones que ofrece al público.",
      "https://amaqueme.mx/liderazgo-fab-lab-naciente-empresa-de-chalco-tiene-el-aval-de-la-mejor-universidad-de-america-latina"),
+    ("Maker Faire", "2023",
+     "Fabjardin en Maker Faire Ciudad de México 2023",
+     "Hemos sido expositores en Maker Faire Ciudad de México en múltiples ediciones, incluida la de 2023, donde presentamos proyectos y talleres.",
+     "https://makerfaire.com/yearbook/projects/fabjardin-2023/"),
+    ("Instituto Politécnico Nacional", "Enero a septiembre de 2024",
+     "Informe de labores del IPN: convenio e impacto del Itinerante FABLAB",
+     "El informe de labores del IPN menciona la firma de convenio y el impacto del Itinerante FABLAB, nuestro laboratorio de fabricación digital móvil, con herramientas y talleres para estudiantes de nivel medio superior.",
+     "https://www.ipn.mx/assets/files/coplaneval/docs/dii/informe_labores/informe-labores-eneroseptiembre-2024.pdf"),
 ]
 
 
 def prensa():
     items = "".join(
         f'<article class="prensa-item"><p class="prensa-medio">{escape(m)} · {escape(f)}</p><h3>{escape(t)}</h3><p>{escape(d)}</p>'
-        f'<a href="{u}" target="_blank" rel="noopener">Leer la nota en {escape(m)} {FLECHA}</a></article>'
+        f'<a href="{u}" target="_blank" rel="noopener">Ver en {escape(m)} {FLECHA}</a></article>'
         for m, f, t, d, u in PRENSA)
     return f'<div class="prensa"><h3 class="prensa-tit">También hablan de nosotros</h3>{items}</div>'
 
