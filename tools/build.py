@@ -1327,10 +1327,10 @@ PRENSA = [
 
 def prensa():
     items = "".join(
-        f'<article class="prensa-item"><p class="prensa-medio">{escape(m)} · {escape(f)}</p><h3>{escape(t)}</h3><p>{escape(d)}</p>'
-        f'<a href="{u}" target="_blank" rel="noopener">Ver en {escape(m)} {FLECHA}</a></article>'
+        f'<article class="prensa-item"><p class="prensa-medio">{escape(m)}</p><p class="prensa-fecha">{escape(f)}</p><h4>{escape(t)}</h4><p class="prensa-desc">{escape(d)}</p>'
+        f'<a class="pil-link" href="{u}" target="_blank" rel="noopener">Ver en {escape(m)} {FLECHA}</a></article>'
         for m, f, t, d, u in PRENSA)
-    return f'<div class="prensa"><h3 class="prensa-tit">También hablan de nosotros</h3>{items}</div>'
+    return f'<div class="prensa"><h3 class="prensa-tit">También hablan de nosotros</h3><div class="prensa-grid">{items}</div></div>'
 
 
 def evidencias():
@@ -1477,13 +1477,12 @@ page("comunidad.html", "Comunidad",
      hero_int("Crear es mejor en comunidad",
               "Eventos, proyectos y personas que se encuentran en Fabjardin para aprender, fabricar y colaborar.",
               ["Comunidad"])
-     + bloque("papel", f"""<div class="dividido">
-  <h2>Eventos y agenda</h2><div class="der">
-    <p class="texto-largo">Talleres, jornadas abiertas y encuentros con la comunidad.</p>
-    {ev_tarjeta()}
-    {panel("Próximamente", "Escríbenos y te avisamos de las próximas actividades abiertas al público.", "Escríbenos", "contacto.html")}</div></div>""", "agenda")
-     + bloque("hoja", cabeza("Proyectos", "Más de 2,200 proyectos finalizados, desde maquetas y prototipos hasta productos de emprendedores. Conoce lo que hemos hecho en nuestro informe de actividades.")
-              + f'<div class="fila-botones"><a class="boton boton--lleno" href="{IMPACT_REPORT}" target="_blank" rel="noopener">Ver informe de actividades</a></div>', "proyectos")
+     + bloque("papel", cabeza("Eventos y agenda", "Talleres, jornadas abiertas y encuentros con la comunidad.")
+              + ev_tarjeta()
+              + panel("Próximamente", "Escríbenos y te avisamos de las próximas actividades abiertas al público.", "Escríbenos", "contacto.html"), "agenda")
+     + bloque("tinta", cabeza("Proyectos", "Desde maquetas y prototipos hasta productos de emprendedores. Conoce lo que hemos hecho en nuestro informe de actividades.")
+              + impacto_frase()
+              + f'<div class="fila-botones"><a class="boton boton--lima" href="{IMPACT_REPORT}" target="_blank" rel="noopener">Ver informe de actividades</a></div>', "proyectos")
      + bloque("papel", cabeza("Noticias") + evidencias() + prensa(), "noticias")
      + llamado("Sé parte de la comunidad", "Colabora, aprende o fabrica con nosotros.", "Contáctanos"))
 

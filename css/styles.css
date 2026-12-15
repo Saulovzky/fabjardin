@@ -887,3 +887,23 @@ body[data-tono="azul"] .bloque--tinta .panel p { color: var(--suave); }
 .prensa-item h3 { margin: 0 0 .5rem; font-size: 1.3rem; color: var(--tinta); }
 .prensa-item p { margin: 0 0 .8rem; }
 .prensa-item a { font-weight: 700; color: var(--tinta); }
+
+
+/* Prensa: tres tarjetas iguales */
+.prensa-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.prensa-item { max-width: none; display: flex; flex-direction: column; padding: 1.4rem 1.5rem; }
+.prensa-item + .prensa-item { margin-top: 0; }
+.prensa-medio { margin: 0; font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--azul); }
+.prensa-fecha { margin: .15rem 0 .8rem; font-size: .88rem; color: var(--suave); }
+.prensa-item h4 { margin: 0 0 .6rem; font-size: 1.2rem; line-height: 1.25; color: var(--tinta); }
+.prensa-desc { margin: 0 0 1rem; flex: 1; font-size: .98rem; line-height: 1.55; }
+.prensa-item .pil-link { margin-top: auto; }
+@media (max-width: 960px) { .prensa-grid { grid-template-columns: 1fr; } }
+
+
+/* Comunidad: agenda a ancho completo y proyectos con cifras */
+#agenda .panel { margin-top: 1.4rem; max-width: none; }
+#agenda .ev-card { margin-top: 0; }
+#proyectos .impacto-num { margin: 2rem 0 2.2rem; }
+#proyectos .fila-botones { margin-top: 0; }
+#proyectos .boton--lima { color: var(--noche); }
