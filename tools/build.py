@@ -1492,8 +1492,7 @@ page("comunidad.html", "Comunidad",
      + bloque("papel", cabeza("Eventos y agenda", "Talleres, jornadas abiertas y encuentros con la comunidad.")
               + ev_tarjeta()
               + panel("Próximamente", "Escríbenos y te avisamos de las próximas actividades abiertas al público.", "Escríbenos", "contacto.html"), "agenda")
-     + bloque("papel", cabeza("Noticias") + evidencias() + prensa(), "noticias")
-     + llamado("Sé parte de la comunidad", "Colabora, aprende o fabrica con nosotros.", "Contáctanos"))
+     + bloque("papel", cabeza("Noticias") + evidencias() + prensa(), "noticias"))
 
 # Reseñas de Google Maps (capturas reales): (archivo, autor, estrellas, texto para accesibilidad)
 RESENAS = [
