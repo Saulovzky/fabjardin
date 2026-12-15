@@ -1086,10 +1086,47 @@ SERV_EXTRA = {
     },
 }
 FAQ_POR_SLUG = {SEO_SERV[n][0]: e["faq"] for n, e in SERV_EXTRA.items()}
+IE_SLUG = "innovacion-y-emprendimiento.html"
+IE_EXTRA = {
+    "Innovación y emprendimiento": {
+        "resumen": ("En resumen",
+            "Fabjardin es un centro de innovación en Chalco, Estado de México, que acompaña a estudiantes, personas con una idea, emprendedores, negocios y empresas. Ofrecemos orientación inicial, mentorías, talleres y formaciones prácticas, y colaboramos con escuelas y gobierno. "
+            "Estamos desarrollando nuestro programa de incubación. Los servicios pueden tener costo, que definimos cuando conocemos lo que necesitas; en programas sociales y colaboraciones con instituciones a veces no cobramos. "
+            "No importa si hoy no sabes por dónde empezar: cuéntanos tu idea y vemos el mejor camino."),
+        "titulo_mat": "Qué ofrecemos",
+        "grupos": [
+            ("Para impulsar tu proyecto", ["Orientación inicial, aunque no sepas por dónde empezar", "Mentorías y asesoría para aterrizar tu idea", "Talleres y cursos prácticos", "Formaciones intensivas", "Incubación: programa en desarrollo"]),
+            ("Para quién es", ["Estudiantes y jóvenes", "Personas con una idea o un proyecto", "Emprendedores y negocios que empiezan", "Empresas, según el caso y las necesidades", "Escuelas, instituciones y gobierno"]),
+            ("Costos y colaboración", ["Los servicios pueden tener costo; lo definimos según lo que necesites", "En programas sociales, a veces no cobramos cuando existe colaboración", "Colaboramos con escuelas y gobierno para llevar talleres y formación a la comunidad"]),
+        ],
+        "nota": "Cada caso es distinto. Cuéntanos quién eres y qué necesitas, y te decimos qué opciones tienes y si tiene costo.",
+        "pasos": [
+            ("Nos cuentas tu idea", "Una primera conversación para entender tu proyecto o lo que necesita tu escuela, institución o empresa."),
+            ("Definimos lo que necesitas", "Te decimos qué opciones hay: orientación, mentoría, taller o formación, y si tiene costo."),
+            ("Te acompañamos", "Trabajamos contigo paso a paso: definir el problema, probar, mejorar y avanzar."),
+            ("Damos seguimiento", "Seguimos en contacto y, si hace falta, te conectamos con el laboratorio para fabricar tus prototipos."),
+        ],
+        "faq": [
+            ("¿Qué es Fabjardin y cómo apoya a emprendedores?", "Somos un centro de innovación y tecnologías creativas en Chalco. Orientamos, asesoramos y damos mentorías, talleres y formaciones a quienes quieren desarrollar una idea o proyecto."),
+            ("¿Para quién son los servicios de innovación y emprendimiento?", "Para todos: estudiantes, personas con una idea, emprendedores, negocios que empiezan y empresas, según el caso y las necesidades."),
+            ("No sé por dónde empezar, ¿pueden ayudarme?", "Sí. Empezamos con una conversación para entender tu idea y decirte cuál es el siguiente paso."),
+            ("¿Dan mentorías?", "Sí, damos mentorías y asesoría para definir qué problema resuelve tu idea, probarla, mejorarla y avanzar paso a paso."),
+            ("¿Qué talleres y formaciones ofrecen?", "Talleres y cursos prácticos, y formaciones intensivas sobre pensamiento de diseño, creatividad, innovación, emprendimiento y tecnologías creativas."),
+            ("¿Tienen programa de incubación?", "Lo estamos desarrollando. Si te interesa, escríbenos y te avisamos."),
+            ("¿Tiene costo?", "Los servicios pueden tener costo, que definimos según lo que necesites. En programas sociales, a veces no cobramos cuando existe colaboración."),
+            ("¿Colaboran con escuelas y gobierno?", "Sí, colaboramos con escuelas e instituciones de gobierno para llevar talleres, formaciones y orientación a la comunidad."),
+            ("Soy una escuela o una institución, ¿podemos colaborar?", "Sí. Cuéntanos qué necesitan y diseñamos una colaboración o un taller a la medida."),
+            ("Tengo una empresa, ¿pueden apoyarme?", "Sí, trabajamos con empresas según el caso y las necesidades: capacitación, innovación y desarrollo de producto."),
+            ("¿Pueden ayudarme a fabricar el prototipo de mi idea?", "Sí. Dentro de nuestro laboratorio hacemos corte láser, impresión 3D, router CNC y más, para que pruebes tu idea."),
+            ("¿Dónde están?", f"En {DIR}."),
+        ],
+    },
+}
+FAQ_POR_SLUG[IE_SLUG] = IE_EXTRA["Innovación y emprendimiento"]["faq"]
 
 
 def resumen_servicio(nombre):
-    e = SERV_EXTRA.get(nombre)
+    e = SERV_EXTRA.get(nombre) or IE_EXTRA.get(nombre)
     if not e:
         return ""
     t, txt = e["resumen"]
@@ -1097,7 +1134,7 @@ def resumen_servicio(nombre):
 
 
 def extra_servicio(nombre):
-    e = SERV_EXTRA.get(nombre)
+    e = SERV_EXTRA.get(nombre) or IE_EXTRA.get(nombre)
     if not e:
         return ""
     out = ""
@@ -1213,12 +1250,14 @@ def evidencias():
 
 
 page("innovacion-y-emprendimiento.html", "Innovación y emprendimiento",
-     "Innovación y emprendimiento en Chalco: orientación, asesoría, formación y comunidad para quien tiene una idea o proyecto y quiere despegarlo.",
+     "Innovación y emprendimiento en Chalco: orientación, mentorías, talleres y formación para estudiantes, emprendedores y empresas. Colaboramos con escuelas.",
      hero_int("Te ayudamos a despegar",
               "Somos el punto de apoyo para quienes quieren innovar o emprender en la región: personas con una idea, negocios que empiezan, jóvenes e instituciones.",
               ["Innovación y emprendimiento"], lineal=True)
+     + resumen_servicio("Innovación y emprendimiento")
      + bloque("papel", cabeza("¿Para quién?", PARA_TODOS, sola=True), "para-quien")
      + bloque("hoja", cabeza("Servicios") + servicios_ie(), "servicios")
+     + extra_servicio("Innovación y emprendimiento")
      + llamado("¿Iniciamos?", "", "Cuéntanos tu idea", cot("Innovación y emprendimiento")))
 
 # ---- Educación ----
