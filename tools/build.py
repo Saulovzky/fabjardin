@@ -1403,11 +1403,11 @@ EV_MAPA = "https://maps.app.goo.gl/RZnwTDKvvpFZt5q9A"
 EV_GEO = (19.263174, -98.8996043)
 EV_FIN = "2026-12-19"
 EV_TALLERES = [
-    ("Taller 1", "Tarjetas navideñas", "Viernes 18 de diciembre", "3:00 p. m.", "2026-12-18T15:00:00-06:00",
+    ("Taller 1", "Tarjetas navideñas", "Viernes 18 de diciembre", "3:00 a 5:00 p. m.", "2026-12-18T15:00:00-06:00",
      "Crea tus propias tarjetas navideñas, una actividad creativa para decorar y regalar en estas fiestas."),
-    ("Taller 2", "Autómatas navideños", "Viernes 18 de diciembre", "3:00 p. m.", "2026-12-18T15:00:00-06:00",
+    ("Taller 2", "Autómatas navideños", "Viernes 18 de diciembre", "3:00 a 5:00 p. m.", "2026-12-18T15:00:00-06:00",
      "Descubre cómo funcionan los mecanismos y arma un autómata navideño: una figura de madera que se mueve al girar una manivela."),
-    ("Taller 3", "Café de reparación", "Sábado 19 de diciembre", "1:00 p. m.", "2026-12-19T13:00:00-06:00",
+    ("Taller 3", "Café de reparación", "Sábado 19 de diciembre", "1:00 a 3:00 p. m.", "2026-12-19T13:00:00-06:00",
      "Aprende a reparar objetos y aparatos sencillos, como las series de luces navideñas, en lugar de desecharlos."),
 ]
 EVENTOS_POR_SLUG = {EV_SLUG: [
@@ -1415,6 +1415,7 @@ EVENTOS_POR_SLUG = {EV_SLUG: [
      "name": f"{t[1]} · Talleres navideños sin costo en Chalco",
      "description": f"{t[5]} Actividad sin costo en el {EV_LUGAR}, organizada por Fabjardin.",
      "startDate": t[4],
+     "endDate": t[4][:11] + {"15": "17", "13": "15"}[t[4][11:13]] + t[4][13:],
      "eventStatus": "https://schema.org/EventScheduled",
      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
      "location": {"@type": "Place", "name": EV_LUGAR, "hasMap": EV_MAPA,
@@ -1428,7 +1429,7 @@ EVENTOS_POR_SLUG = {EV_SLUG: [
     for t in EV_TALLERES]}
 EV_FAQ = [
     ("¿Los talleres navideños tienen costo?", "No, todos los talleres y actividades navideñas son sin costo."),
-    ("¿Cuándo son los talleres navideños en Chalco?", "El viernes 18 y el sábado 19 de diciembre de 2026. Las tarjetas navideñas y los autómatas navideños son el viernes 18 a las 3:00 p. m.; el café de reparación es el sábado 19 a la 1:00 p. m."),
+    ("¿Cuándo son los talleres navideños en Chalco?", "El viernes 18 y el sábado 19 de diciembre de 2026. El viernes 18 de 3:00 a 5:00 p. m. hay tarjetas navideñas y autómatas navideños; el sábado 19 de 1:00 a 3:00 p. m., el café de reparación."),
     ("¿Dónde son los talleres?", f"En el {EV_LUGAR}."),
     ("¿Qué actividades navideñas hay?", "Tres talleres: tarjetas navideñas, autómatas navideños y un café de reparación."),
     ("¿Quién organiza los talleres?", "Fabjardin, Centro de Innovación y Tecnologías Creativas, junto con el Centro Regional de Cultura de Chalco y el Gobierno del Estado de México."),
@@ -1448,7 +1449,7 @@ def ev_tarjeta():
   <div class="ev-info">
     {ins}
     <h3>Talleres navideños en Chalco</h3>
-    <p class="ev-datos"><strong>Viernes 18 y sábado 19 de diciembre</strong> · <a href="{EV_MAPA}" target="_blank" rel="noopener">{EV_LUGAR}</a></p>
+    <p class="ev-datos"><strong>Viernes 18 de 3:00 a 5:00 p. m. y sábado 19 de 1:00 a 3:00 p. m.</strong> · <a href="{EV_MAPA}" target="_blank" rel="noopener">{EV_LUGAR}</a></p>
     <p>Tarjetas navideñas, autómatas navideños y un café de reparación. Actividades navideñas sin costo para vivir la Navidad creando.</p>
     <div class="fila-botones"><a class="boton boton--lleno" href="{EV_SLUG}">Ver los talleres</a></div>
   </div>
@@ -1471,7 +1472,7 @@ page(EV_SLUG, "Talleres navideños",
     <h2>Talleres y actividades navideñas cerca de ti</h2>
     <p>Si buscas talleres navideños o actividades navideñas en Chalco, aquí las tienes: tres talleres <strong>sin costo</strong> para crear, aprender y reparar en comunidad, organizados por Fabjardin con el {EV_LUGAR} y el Gobierno del Estado de México.</p>
     <ul class="ev-lista">
-      <li><strong>Cuándo:</strong> viernes 18 y sábado 19 de diciembre de 2026</li>
+      <li><strong>Cuándo:</strong> viernes 18 de diciembre de 3:00 a 5:00 p. m. y sábado 19 de diciembre de 1:00 a 3:00 p. m. (2026)</li>
       <li><strong>Dónde:</strong> <a href="{EV_MAPA}" target="_blank" rel="noopener">{EV_LUGAR}</a> (ver ubicación en Google Maps)</li>
       <li><strong>Costo:</strong> sin costo</li>
     </ul>
