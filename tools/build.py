@@ -76,6 +76,8 @@ SERVICES = [
      "Desde crear el plano de una pieza rota o antigua para hacer un repuesto, hasta digitalizar artesanías o partes del cuerpo para personalización médica."),
     ("Asesoría y diseño", "asesoria-y-diseno.webp", "Más que máquinas: revisamos contigo tu proyecto y te sugerimos el mejor camino.",
      "Prototipado, servicio de modelado 3D y CAD, servicios de vectorización y consultoría para desarrollo de producto."),
+    ("Mantenimiento de equipos", "corte-laser-co2.webp", "Mantenimiento preventivo y correctivo de impresoras 3D y cortadoras láser.",
+     "Limpieza, calibración, diagnóstico y reparación para que tu equipo vuelva a trabajar bien y dure más."),
 ]
 SERVICE_OPTIONS = [s[0] for s in SERVICES] + [
     "Innovación y emprendimiento", "Educación / talleres", "Otro / no estoy seguro",
@@ -93,6 +95,7 @@ HOJA = [
     ("Circuitos", "Iluminación, motores y electrónica", "Letreros neón, logos iluminados y maquetas con movimiento"),
     ("Escáner 3D", "Objetos reales", "Planos de piezas rotas, digitalizar artesanías y personalización médica"),
     ("Asesoría y diseño", "Tu idea o tus archivos", "Modelado 3D y CAD, vectorización y consultoría de producto"),
+    ("Mantenimiento de equipos", "Impresoras 3D y cortadoras láser", "Mantenimiento preventivo y correctivo: limpieza, calibración y reparación"),
 ]
 
 EJES = [
@@ -124,6 +127,7 @@ EQUIPO = [
     ("Textil y personalización", "Sublimación, vinil textil, stickers y rotulación.", ["Prensas de calor", "Corte de vinil"]),
     ("Electrónica", "Iluminación, circuitos y movimiento con motores para tus prototipos.", ["Circuitos"]),
     ("Escaneo y diseño 3D", "Pasar de lo real a lo digital y viceversa: escáner, modelado CAD y vectorización.", ["Escáner 3D", "Asesoría y diseño"]),
+    ("Mantenimiento de equipos", "Mantenimiento preventivo y correctivo de impresoras 3D y cortadoras láser.", ["Mantenimiento de equipos"]),
 ]
 
 
@@ -332,7 +336,6 @@ SEO_TITULOS = {
     "innovacion-y-emprendimiento.html": "Innovación y emprendimiento en Chalco | Fabjardin",
     "educacion.html": "Talleres y cursos de tecnología en Chalco | Fabjardin",
     "comunidad.html": "Comunidad, eventos y noticias | Fabjardin Chalco",
-    "talleres-navidenos-chalco.html": "Talleres navideños sin costo en Chalco | Fabjardin",
     "contacto.html": "Cotiza tu proyecto de fabricación digital | Fabjardin",
     "politica-de-privacidad.html": "Aviso de privacidad | Fabjardin",
     "terminos-de-los-servicios.html": "Términos de los servicios | Fabjardin",
@@ -774,6 +777,13 @@ SEO_SERV = {
         "Más que máquinas: revisamos contigo tu proyecto y te acompañamos en todo el proceso, de la idea a la pieza terminada.",
         ["Tu idea", "Tus archivos", "Tu prototipo"],
         ["Asesoría técnica en todo el proceso", "Prototipado", "Modelado 3D y CAD", "Vectorización", "Consultoría para desarrollo de producto"]),
+    "Mantenimiento de equipos": ("mantenimiento-impresoras-3d-y-laser-chalco.html",
+        "Mantenimiento de impresoras 3D y láser en Chalco | Fabjardin",
+        "Mantenimiento preventivo y correctivo de impresoras 3D y cortadoras láser en Chalco: limpieza, calibración, diagnóstico y reparación. Cotiza tu equipo.",
+        "Mantenimiento de impresoras 3D y cortadoras láser en Chalco",
+        "Mantenimiento preventivo y correctivo de impresoras 3D y cortadoras láser: limpieza, calibración, diagnóstico y reparación.",
+        ["Impresoras 3D de filamento", "Impresoras 3D de resina", "Cortadoras láser CO2"],
+        ["Mantenimiento preventivo", "Reparación de fallas (correctivo)", "Calibración y puesta a punto", "Asesoría para mejorar la calidad y la vida útil de tu equipo"]),
 }
 SERV_SLUGS = {v[0] for v in SEO_SERV.values()}
 
@@ -1088,6 +1098,36 @@ SERV_EXTRA = {
             ("¿Dónde pueden asesorarme en Chalco?", f"En nuestro laboratorio: {DIR}."),
         ],
     },
+    "Mantenimiento de equipos": {
+        "resumen": ("En resumen",
+            "Fabjardin ofrece mantenimiento preventivo y correctivo de impresoras 3D y cortadoras láser en Chalco, Estado de México. Limpiamos, revisamos, calibramos y reparamos impresoras 3D de filamento y de resina, y cortadoras láser, para que vuelvan a trabajar bien y duren más. "
+            "Usamos este tipo de equipos en nuestro laboratorio, por lo que conocemos sus fallas más comunes. Cuéntanos la marca, el modelo y la falla, y te decimos cómo atenderlo. El tiempo y el precio dependen del equipo y del trabajo."),
+        "titulo_mat": "Qué incluye el mantenimiento",
+        "grupos": [
+            ("Preventivo en impresoras 3D", ["Limpieza general y de la boquilla", "Lubricación de guías y ejes", "Revisión de bandas, tensión y tornillería", "Nivelación y calibración de la cama", "Revisión de ventiladores y cableado", "En resina: limpieza de la cuba y de la pantalla"]),
+            ("Preventivo en cortadoras láser", ["Limpieza y alineación de espejos y lente", "Revisión del enfriamiento", "Revisión de la extracción de humos", "Enfoque y calibración", "Revisión de correas, rieles y movimiento"]),
+            ("Correctivo: diagnóstico y reparación", ["Obstrucciones y cambio de boquilla, hotend o extrusor", "Fallas de temperatura, cama caliente, motores o tarjeta", "Piezas con defectos de impresión o de corte", "Láser con poca potencia o que no corta bien", "Cambio de piezas desgastadas"]),
+        ],
+        "nota": "Cuéntanos la marca, el modelo y qué le pasa a tu equipo (con fotos o video si puedes) y te decimos cómo atenderlo.",
+        "pasos": [
+            ("Nos cuentas tu equipo y la falla", "Marca, modelo y síntoma. Las fotos o un video ayudan a adelantar el diagnóstico."),
+            ("Diagnóstico y cotización", "Revisamos el equipo y te decimos qué necesita y cuánto cuesta. El precio depende del equipo y del trabajo."),
+            ("Mantenimiento o reparación", "Limpiamos, calibramos o reparamos según el caso. El tiempo depende del equipo y de la falla."),
+            ("Pruebas y entrega", "Probamos el equipo antes de entregártelo para confirmar que trabaja bien."),
+        ],
+        "faq": [
+            ("¿Qué es el mantenimiento preventivo?", "Es la revisión periódica de tu equipo antes de que falle: limpieza, lubricación, calibración y revisión de piezas, para evitar fallas y alargar su vida útil."),
+            ("¿Qué es el mantenimiento correctivo?", "Es el diagnóstico y la reparación de un equipo que ya falla: por ejemplo, una impresora que no extruye o una cortadora láser que no corta bien."),
+            ("¿Qué equipos atienden?", "Impresoras 3D de filamento y de resina, y cortadoras láser CO2. Si tienes otro tipo de equipo, cuéntanos cuál es y vemos si podemos atenderlo."),
+            ("¿De qué marcas?", "Cuéntanos la marca y el modelo de tu equipo y te decimos si podemos atenderlo."),
+            ("¿Cada cuánto debo darle mantenimiento a mi impresora 3D o cortadora láser?", "Depende de cuánto la uses y del material con que trabajes. Un equipo de uso intensivo necesita revisiones más frecuentes; escríbenos y te recomendamos una frecuencia."),
+            ("Mi impresora 3D imprime mal, ¿puede ser falta de mantenimiento?", "Sí. Capas irregulares, falta de adhesión u obstrucciones suelen venir de boquillas sucias, cama desnivelada o piezas desgastadas. Lo revisamos y lo corregimos."),
+            ("Mi cortadora láser ya no corta bien, ¿qué puede ser?", "Puede ser suciedad en el lente o en los espejos, desalineación, falta de enfoque o problemas de enfriamiento. Lo diagnosticamos y lo corregimos."),
+            ("¿Cuánto cuesta el mantenimiento?", "Depende del equipo, de su estado y del trabajo necesario. Cuéntanos tu caso y te cotizamos."),
+            ("¿Cuánto tarda?", "Depende del equipo y de la falla. Al cotizar te damos un tiempo estimado."),
+            ("¿Dónde están?", f"En {DIR}."),
+        ],
+    },
 }
 FAQ_POR_SLUG = {SEO_SERV[n][0]: e["faq"] for n, e in SERV_EXTRA.items()}
 IE_SLUG = "innovacion-y-emprendimiento.html"
@@ -1159,6 +1199,10 @@ def extra_servicio(nombre):
     return out
 
 
+TIT_COL1 = {"Mantenimiento de equipos": "Equipos que atendemos"}
+TIT_COL2 = {"Mantenimiento de equipos": "Qué ofrecemos"}
+
+
 def pagina_servicio(nombre, i):
     slug, tit, desc, h1, intro, mats, usos = SEO_SERV[nombre]
     archivo = next((a for n, a, _, _ in SERVICES if n == nombre), "")
@@ -1167,8 +1211,8 @@ def pagina_servicio(nombre, i):
     page(slug, h1, desc,
          hero_int(h1, lead_resumen(nombre, intro), ['<a href="laboratorio.html">Laboratorio</a>', escape(nombre)], lineal=True)
          + bloque("papel", '<div class="serv-dos">' + (f'<figure class="serv-foto">{foto("images/servicios/" + archivo, f"{h1}: {nombre} en el laboratorio de fabricación digital de Fabjardin")}</figure>' if archivo else "")
-                  + '<div class="serv-col"><h2>Materiales con los que trabajamos</h2>' + puntos(mats)
-                  + '</div><div class="serv-col serv-col--2"><h2>Para qué sirve</h2>' + puntos(usos) + '</div></div>', "materiales")
+                  + f'<div class="serv-col"><h2>{TIT_COL1.get(nombre, "Materiales con los que trabajamos")}</h2>' + puntos(mats)
+                  + f'</div><div class="serv-col serv-col--2"><h2>{TIT_COL2.get(nombre, "Para qué sirve")}</h2>' + puntos(usos) + '</div></div>', "materiales")
          + extra_servicio(nombre)
          + bloque("papel", cabeza("Otros servicios del laboratorio") + f'<ul class="otros-serv">{otros}</ul>', "otros")
          + llamado("¿Cotizamos tu proyecto?", "", "Solicitar cotización", cot(nombre)))
@@ -1394,94 +1438,7 @@ page("educacion.html", "Educación",
      ]), "instituciones")
      + llamado("Capacita a tu equipo o a tu grupo", "", "Solicitar información", cot("Educación / talleres")))
 
-# ---- Eventos ----
-OG_POR_SLUG = {"talleres-navidenos-chalco.html": "images/eventos/talleres-navidenos-2026-og.jpg"}
-EV_SLUG = "talleres-navidenos-chalco.html"
-EV_POSTER = "images/eventos/talleres-navidenos-2026.webp"
-EV_LUGAR = "Centro Regional de Cultura de Chalco"
-EV_MAPA = "https://maps.app.goo.gl/RZnwTDKvvpFZt5q9A"
-EV_GEO = (19.263174, -98.8996043)
-EV_FIN = "2026-12-19"
-EV_TALLERES = [
-    ("Taller 1", "Tarjetas navideñas", "Viernes 18 de diciembre", "3:00 a 5:00 p. m.", "2026-12-18T15:00:00-06:00",
-     "Crea tus propias tarjetas navideñas, una actividad creativa para decorar y regalar en estas fiestas."),
-    ("Taller 2", "Autómatas navideños", "Viernes 18 de diciembre", "3:00 a 5:00 p. m.", "2026-12-18T15:00:00-06:00",
-     "Descubre cómo funcionan los mecanismos y arma un autómata navideño: una figura de madera que se mueve al girar una manivela."),
-    ("Taller 3", "Café de reparación", "Sábado 19 de diciembre", "1:00 a 3:00 p. m.", "2026-12-19T13:00:00-06:00",
-     "Aprende a reparar objetos y aparatos sencillos, como las series de luces navideñas, en lugar de desecharlos."),
-]
-EVENTOS_POR_SLUG = {EV_SLUG: [
-    {"@type": "Event",
-     "name": f"{t[1]} · Talleres navideños sin costo en Chalco",
-     "description": f"{t[5]} Actividad sin costo en el {EV_LUGAR}, organizada por Fabjardin.",
-     "startDate": t[4],
-     "endDate": t[4][:11] + {"15": "17", "13": "15"}[t[4][11:13]] + t[4][13:],
-     "eventStatus": "https://schema.org/EventScheduled",
-     "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-     "location": {"@type": "Place", "name": EV_LUGAR, "hasMap": EV_MAPA,
-                  "geo": {"@type": "GeoCoordinates", "latitude": EV_GEO[0], "longitude": EV_GEO[1]},
-                  "address": {"@type": "PostalAddress", "addressLocality": "Chalco", "addressRegion": "Estado de México", "addressCountry": "MX"}},
-     "image": [f"{SITE_URL}/{EV_POSTER}", f"{SITE_URL}/images/eventos/talleres-navidenos-2026-og.jpg"],
-     "isAccessibleForFree": True,
-     "inLanguage": "es-MX",
-     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MXN", "availability": "https://schema.org/InStock", "url": f"{SITE_URL}/{EV_SLUG}"},
-     "organizer": {"@type": "Organization", "name": NAME, "url": SITE_URL}}
-    for t in EV_TALLERES]}
-EV_FAQ = [
-    ("¿Los talleres navideños tienen costo?", "No, todos los talleres y actividades navideñas son sin costo."),
-    ("¿Cuándo son los talleres navideños en Chalco?", "El viernes 18 y el sábado 19 de diciembre de 2026. El viernes 18 de 3:00 a 5:00 p. m. hay tarjetas navideñas y autómatas navideños; el sábado 19 de 1:00 a 3:00 p. m., el café de reparación."),
-    ("¿Dónde son los talleres?", f"En el {EV_LUGAR}."),
-    ("¿Qué actividades navideñas hay?", "Tres talleres: tarjetas navideñas, autómatas navideños y un café de reparación."),
-    ("¿Quién organiza los talleres?", "Fabjardin, Centro de Innovación y Tecnologías Creativas, junto con el Centro Regional de Cultura de Chalco y el Gobierno del Estado de México."),
-    ("¿Cómo me entero de más actividades?", "Escríbenos desde la página de contacto o por WhatsApp y te avisamos de las próximas actividades abiertas al público."),
-]
-FAQ_POR_SLUG[EV_SLUG] = EV_FAQ
-
-
-def ev_finalizado():
-    return _time.strftime("%Y-%m-%d") > EV_FIN
-
-
-def ev_tarjeta():
-    ins = '<span class="ev-estado">Evento finalizado</span>' if ev_finalizado() else '<span class="ev-estado ev-estado--abierto">Próximo evento · Sin costo</span>'
-    return f"""<article class="ev-card">
-  <a class="ev-cartel" href="{EV_SLUG}" aria-label="Ver los talleres navideños">{foto(EV_POSTER, "Cartel de los talleres navideños sin costo en Chalco, 18 y 19 de diciembre")}</a>
-  <div class="ev-info">
-    {ins}
-    <h3>Talleres navideños en Chalco</h3>
-    <p class="ev-datos"><strong>Viernes 18 de 3:00 a 5:00 p. m. y sábado 19 de 1:00 a 3:00 p. m.</strong> · <a href="{EV_MAPA}" target="_blank" rel="noopener">{EV_LUGAR}</a></p>
-    <p>Tarjetas navideñas, autómatas navideños y un café de reparación. Actividades navideñas sin costo para vivir la Navidad creando.</p>
-    <div class="fila-botones"><a class="boton boton--lleno" href="{EV_SLUG}">Ver los talleres</a></div>
-  </div>
-</article>"""
-
-
-_tal = "".join(
-    f'<div class="mat-grupo mat-grupo--{i}"><p class="ev-num">{t[0]}</p><h3>{escape(t[1])}</h3>'
-    f'<p class="ev-hora"><strong>{t[2]}</strong><br>{t[3]}</p><p>{escape(t[5])}</p></div>'
-    for i, t in enumerate(EV_TALLERES, 1))
-_faq = "".join(f'<details class="faq-item"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q, a in EV_FAQ)
-page(EV_SLUG, "Talleres navideños",
-     "Actividades navideñas sin costo en Chalco: tarjetas, autómatas y café de reparación. 18 y 19 de diciembre en el Centro Regional de Cultura de Chalco.",
-     hero_int("Talleres navideños sin costo en Chalco",
-              "Tarjetas navideñas, autómatas navideños y un café de reparación el 18 y 19 de diciembre.",
-              ['<a href="comunidad.html">Comunidad</a>', "Talleres navideños"])
-     + bloque("hoja", f"""<div class="evento">
-  <figure class="evento-cartel">{foto(EV_POSTER, "Cartel de los talleres navideños sin costo en Chalco, 18 y 19 de diciembre")}</figure>
-  <div class="evento-texto">
-    <h2>Talleres y actividades navideñas cerca de ti</h2>
-    <p>Si buscas talleres navideños o actividades navideñas en Chalco, aquí las tienes: tres talleres <strong>sin costo</strong> para crear, aprender y reparar en comunidad, organizados por Fabjardin con el {EV_LUGAR} y el Gobierno del Estado de México.</p>
-    <ul class="ev-lista">
-      <li><strong>Cuándo:</strong> viernes 18 de diciembre de 3:00 a 5:00 p. m. y sábado 19 de diciembre de 1:00 a 3:00 p. m. (2026)</li>
-      <li><strong>Dónde:</strong> <a href="{EV_MAPA}" target="_blank" rel="noopener">{EV_LUGAR}</a> (ver ubicación en Google Maps)</li>
-      <li><strong>Costo:</strong> sin costo</li>
-    </ul>
-    <div class="fila-botones"><a class="boton boton--lleno" href="{EV_MAPA}" target="_blank" rel="noopener">Cómo llegar</a><a class="boton boton--borde" href="contacto.html">Quiero más informes</a></div>
-  </div>
-</div>""", "evento")
-     + bloque("papel", cabeza("Los tres talleres") + f'<div class="mat-grupos">{_tal}</div>', "talleres")
-     + bloque("hoja", cabeza("Preguntas frecuentes") + f'<div class="faq">{_faq}</div>', "preguntas")
-     + llamado("¿Quieres enterarte de más actividades?", "Escríbenos y te avisamos de las próximas actividades abiertas al público.", "Escríbenos", "contacto.html"))
+OG_POR_SLUG = {}
 
 
 # ---- Comunidad ----
@@ -1491,7 +1448,6 @@ page("comunidad.html", "Comunidad",
               "Eventos, proyectos y personas que se encuentran en Fabjardin para aprender, fabricar y colaborar.",
               ["Comunidad"])
      + bloque("papel", cabeza("Eventos y agenda", "Talleres, jornadas abiertas y encuentros con la comunidad.")
-              + ev_tarjeta()
               + panel("Próximamente", "Escríbenos y te avisamos de las próximas actividades abiertas al público.", "Escríbenos", "contacto.html"), "agenda")
      + bloque("papel", cabeza("Noticias") + evidencias() + prensa(), "noticias"))
 
@@ -1598,6 +1554,13 @@ def main():
 <meta http-equiv="refresh" content="0; url=innovacion-y-emprendimiento.html"></head>
 <body><p>Esta página ahora es <a href="innovacion-y-emprendimiento.html">{nombre}</a>.</p>
 <script>location.replace("innovacion-y-emprendimiento.html" + location.search + location.hash);</script></body></html>
+""")
+    write("talleres-navidenos-chalco.html", f"""<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><title>Comunidad · {NAME}</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{SITE_URL}/comunidad.html">
+<meta http-equiv="refresh" content="0; url=comunidad.html"></head>
+<body><p>Este evento ya terminó. Mira <a href="comunidad.html">Comunidad</a>.</p>
+<script>location.replace("comunidad.html" + location.search + location.hash);</script></body></html>
 """)
     write("images/panal.svg", panal_svg())
     write("images/panal-claro.svg", panal_svg("#ffffff", ".08"))
