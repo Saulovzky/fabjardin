@@ -263,7 +263,7 @@ def pie(slug=""):
     <div class="legal">
       <span>© <span id="anio">2026</span> {NAME.upper()}. Todos los derechos reservados.</span>
       {redes()}
-      <nav aria-label="Legal"><a href="politica-de-privacidad.html">Políticas de privacidad</a><a href="terminos-de-los-servicios.html">Términos de los servicios</a></nav>
+      <nav aria-label="Legal"><a href="politica-de-privacidad.html">Aviso de privacidad</a><a href="terminos-de-los-servicios.html">Términos de los servicios</a></nav>
     </div>
   </div>
 </footer>"""
@@ -808,6 +808,7 @@ page("laboratorio.html", "Laboratorio de fabricación digital",
 
 
 # Contenido ampliado por servicio (respuesta directa, materiales, proceso y preguntas frecuentes)
+RAZON = "FABJARDÍN S.A.S. de C.V."
 DIR = "C. 5 de Febrero No. 23B, Col. La Bomba, Chalco de Díaz Covarrubias, Estado de México"
 SERV_EXTRA = {
     "Corte láser CO2": {
@@ -1494,6 +1495,7 @@ page("contacto.html", "Contacto y cotización",
         <div class="trampa" aria-hidden="true"><label>No llenar<input name="_gotcha" type="text" tabindex="-1" autocomplete="off"></label></div>
       </div>
       <div class="fila-botones" style="margin-top:1.4rem"><button class="boton boton--lleno" type="submit">Enviar solicitud</button></div>
+      <p class="aviso-form">{RAZON} usa tu nombre, correo, teléfono y la descripción de tu proyecto para responder tu solicitud y cotizar. Si no te opones, también para enviarte información de nuestros servicios y talleres; para oponerte escribe a {c['email']}. No incluyas datos sensibles (salud, creencias, etc.). Consulta el <a href="politica-de-privacidad.html">aviso de privacidad completo</a>.</p>
       <div id="form-estado" class="estado" role="status" aria-live="polite"></div>
     </form>
   </div>
@@ -1510,16 +1512,145 @@ page("contacto.html", "Contacto y cotización",
 </div>""", "formulario")
      + bloque("hoja", resenas(), "resenas"))
 
-# ---- Legales (borradores) ----
+# ---- Complementos de contenido (AEO/SEO): se insertan antes del llamado final ----
+def faq_html(items):
+    return '<div class="faq">' + "".join(f'<details class="faq-item"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q, a in items) + "</div>"
+
+
+def insertar_antes(slug, marcador, html):
+    t, d, c, n = PAGES[slug]
+    i = c.rfind(marcador)
+    PAGES[slug] = (t, d, (c[:i] + html + c[i:]) if i >= 0 else (c + html), n)
+
+
+LLAMADO = '<section class="llamado">'
+SERVICIOS_TXT = "corte y grabado láser CO2, grabado láser UV, impresión 3D en filamento y en resina, router CNC, corte de vinil, sublimación y estampado, letreros neón y electrónica, escaneo 3D, modelado 3D y CAD, mantenimiento de equipos y asesoría para innovar y emprender"
+
+FAQ_INDEX = [
+    ("¿Qué es Fabjardin?", "Fabjardin es un Fab Lab y centro de innovación y tecnologías creativas en Chalco, Estado de México. Fabricamos piezas y productos con tecnología digital, damos talleres y acompañamos a estudiantes, emprendedores y negocios."),
+    ("¿Qué servicios ofrece Fabjardin?", "Ofrecemos " + SERVICIOS_TXT + "."),
+    ("¿Dónde está Fabjardin?", f"Estamos en {DIR}. Atendemos a Chalco y a la Región Volcanes, y hacemos envíos."),
+    ("¿Desde cuántas piezas trabajan?", "Desde una sola pieza hasta series. El precio depende del proyecto."),
+    ("¿Cuánto tarda un pedido?", "Lo habitual es de 3 a 5 días, según la complejidad y la cantidad de piezas."),
+    ("¿Qué archivos aceptan?", "Aceptamos cualquier archivo vectorial (SVG, DXF, AI, PDF). Si no tienes uno, también vectorizamos y diseñamos por ti."),
+    ("¿Hacen envíos?", "Sí, hacemos envíos. Al cotizar dinos a dónde lo necesitas."),
+]
+FAQ_LAB = [
+    ("¿Qué equipos tiene el laboratorio?", "Cortadoras y grabadoras láser CO2, grabadora láser UV, impresoras 3D de filamento y de resina, router CNC, plotter de corte de vinil, sublimación con plancha de calor y un área de electrónica."),
+    ("¿Necesito saber diseñar para fabricar una pieza?", "No. Si tienes una idea o un dibujo, modelamos en 3D y CAD o vectorizamos tu archivo, y te asesoramos con los materiales y el proceso."),
+    ("¿Cómo pido una cotización?", "Cuéntanos qué necesitas en el formulario de contacto o por WhatsApp, y te respondemos con la mejor solución. Conviene adjuntar tu archivo o una referencia."),
+    ("¿Cuánto tarda un trabajo?", "Lo habitual es de 3 a 5 días, según la complejidad y la cantidad. El precio depende del proyecto."),
+    ("¿Hacen envíos?", "Sí. Fabricamos en Chalco y enviamos a donde lo necesites."),
+]
+FAQ_NOS = [
+    ("¿Qué es un Fab Lab?", "Un Fab Lab (laboratorio de fabricación) es un espacio comunitario con herramientas de fabricación digital, como cortadoras láser, impresoras 3D y fresadoras CNC, donde las personas convierten ideas en objetos."),
+    ("¿Fabjardin forma parte de la red mundial de Fab Labs?", "Sí. Fabjardin tiene perfil en la red Fab Lab, una comunidad internacional de laboratorios de fabricación digital nacida en el MIT."),
+    ("¿Desde cuándo opera Fabjardin?", "Fabjardin opera desde marzo de 2019 en Chalco de Díaz Covarrubias, Estado de México."),
+    ("¿A quién atiende Fabjardin?", "A estudiantes, personas con una idea, emprendedores, negocios, escuelas e instituciones de Chalco y la Región Volcanes."),
+    ("¿Cómo puedo colaborar con Fabjardin?", "Colaboramos con escuelas, instituciones y gobierno en programas educativos y de innovación. Escríbenos y cuéntanos qué proyecto tienes en mente."),
+]
+FAQ_EDU = [
+    ("¿Qué talleres imparte Fabjardin?", "Talleres prácticos de diseño 3D y CAD, corte y grabado láser, impresión 3D, electrónica creativa, vectorización y diseño gráfico, personalización textil, innovación, pensamiento de diseño, creatividad y emprendimiento."),
+    ("¿Para quién son los talleres?", "Para estudiantes, docentes, emprendedores, empresas y cualquier persona curiosa que quiera aprender haciendo."),
+    ("¿Los talleres tienen costo?", "Pueden tenerlo, y depende de lo que necesites. En programas sociales con colaboración, a veces no se cobra. Cuéntanos tu caso y lo definimos."),
+    ("¿Trabajan con escuelas e instituciones?", "Sí. Colaboramos con escuelas, instituciones y gobierno: programas educativos, visitas de grupos, consultoría STEAM para el profesorado y puesta en marcha de aulas de innovación."),
+    ("¿Puedo pedir un taller a la medida de mi grupo o empresa?", "Sí. Cuéntanos el objetivo, el nivel y el tamaño del grupo, y diseñamos la actividad contigo."),
+    ("¿Dónde se imparten?", f"En nuestro laboratorio en {DIR}. Si tu institución necesita otra modalidad, lo platicamos."),
+]
+FAQ_ESC = [
+    ("¿Qué objetos puedo digitalizar?", "Objetos reales como piezas rotas o antiguas, artesanías y partes del cuerpo para personalización médica."),
+    ("¿Qué recibo al final del escaneo?", "Un archivo digital editable del objeto, listo para modelar, modificar o fabricar."),
+    ("¿Pueden fabricar una copia de la pieza escaneada?", "Sí. Con el archivo podemos imprimirla en 3D, cortarla con láser o tallarla en el router CNC, según el material y el uso."),
+    ("¿Cuánto cuesta escanear una pieza?", "Depende del objeto y de lo que necesites obtener. Cuéntanos qué quieres digitalizar y te cotizamos."),
+    ("¿Hay un tamaño máximo de objeto?", "Cuéntanos las medidas y el material de tu objeto y confirmamos si podemos digitalizarlo."),
+]
+for _s, _f in (("index.html", FAQ_INDEX), ("laboratorio.html", FAQ_LAB), ("nosotros.html", FAQ_NOS), ("educacion.html", FAQ_EDU), ("escaner-3d-chalco.html", FAQ_ESC)):
+    FAQ_POR_SLUG[_s] = _f
+
+insertar_antes("index.html", "", bloque("papel", cabeza("Fabricación digital en Chalco")
+    + '<div class="prosa"><p>Fabjardin es un Fab Lab y centro de innovación en Chalco, Estado de México. Aquí se junta lo que suele estar separado: las máquinas para fabricar, las personas que saben usarlas y un espacio para aprender. '
+      'Puedes llegar con un archivo, con un dibujo en papel o solo con una idea, y salir con una pieza fabricada.</p>'
+      f'<p>Trabajamos con {SERVICIOS_TXT}. Atendemos a Chalco y a la Región Volcanes, desde una pieza hasta series, y hacemos envíos.</p>'
+      '<p>Además de fabricar, damos talleres, colaboramos con escuelas e instituciones, y acompañamos a quienes empiezan un proyecto o un negocio, desde la primera idea hasta el producto.</p></div>', "presentacion")
+    + bloque("hoja", cabeza("Preguntas frecuentes") + faq_html(FAQ_INDEX), "preguntas"))
+insertar_antes("laboratorio.html", LLAMADO, bloque("papel", cabeza("Preguntas frecuentes") + faq_html(FAQ_LAB), "preguntas"))
+insertar_antes("nosotros.html", LLAMADO, bloque("papel", cabeza("Preguntas frecuentes") + faq_html(FAQ_NOS), "preguntas"))
+insertar_antes("educacion.html", LLAMADO,
+    bloque("papel", cabeza("Cómo trabajamos") + pasos([
+        ("Cuéntanos tu objetivo", "Qué quieren aprender, a quién va dirigido y con qué nivel de experiencia."),
+        ("Diseñamos la actividad", "Armamos un taller, programa o visita a la medida de tu grupo, escuela o empresa."),
+        ("Aprendes haciendo", "Trabajamos con proyectos reales en el laboratorio, con herramientas de fabricación digital."),
+        ("Damos seguimiento", "Te acompañamos para que lo aprendido se convierta en proyectos, y si hace falta, en emprendimiento."),
+    ]), "proceso")
+    + bloque("hoja", cabeza("Preguntas frecuentes") + faq_html(FAQ_EDU), "preguntas"))
+insertar_antes("escaner-3d-chalco.html", '<section class="bloque bloque--papel" id="otros">',
+    bloque("papel", cabeza("Para qué sirve escanear en 3D") + '<div class="prosa"><p>Escanear en 3D sirve cuando la pieza existe pero no tienes su plano. Capturamos la forma real del objeto y la convertimos en un archivo digital que se puede editar, medir, modificar y fabricar de nuevo.</p>'
+      '<p>Es útil para reponer una pieza rota o descontinuada, para reproducir o mejorar una artesanía, para adaptar un accesorio a un objeto que ya tienes y para personalización médica a partir de partes del cuerpo. Después de escanear, el mismo laboratorio puede modelar ajustes en 3D y CAD y fabricar la pieza, así que no tienes que coordinar varios proveedores.</p>'
+      '<p>Cada objeto es distinto: el tamaño, el material y el acabado influyen en cómo se captura. Por eso cotizamos según lo que quieras digitalizar. Cuéntanos qué necesitas y, si puedes, envíanos fotos y medidas.</p></div>', "para-que-sirve")
+    + bloque("hoja", cabeza("Cómo trabajamos") + pasos([
+        ("Cuéntanos qué quieres digitalizar", "Objeto, medidas, material y para qué necesitas el archivo."),
+        ("Capturamos el objeto", "Lo digitalizamos para obtener un modelo 3D fiel a la pieza real."),
+        ("Preparamos el archivo", "Lo limpiamos y lo dejamos editable para modelar, modificar o fabricar."),
+        ("Fabricamos si lo necesitas", "Con el archivo podemos imprimir en 3D, cortar con láser o tallar en router CNC."),
+    ]), "proceso")
+    + bloque("papel", cabeza("Preguntas frecuentes") + faq_html(FAQ_ESC), "preguntas"))
+
+# ---- Legales ----
 BORRADOR = '<div class="borrador">Borrador: este texto es una plantilla general y debe ser revisado y completado por la persona responsable, idealmente con asesoría legal, antes de la publicación definitiva.</div>'
-page("politica-de-privacidad.html", "Políticas de privacidad", "Aviso de privacidad de Fabjardin.",
-     hero_int("Políticas de privacidad", "Cómo tratamos tus datos personales.", ["Políticas de privacidad"])
-     + bloque("papel", f"""<div class="prosa">{BORRADOR}
-<h2>Responsable del tratamiento</h2><p>Fabjardin, con domicilio en {escape(c['address'])}, es responsable del tratamiento de los datos personales que nos proporciones.</p>
-<h2>Datos que recabamos</h2><p>Nombre, correo electrónico, teléfono (opcional) y la información del proyecto que compartas mediante el formulario de contacto o por otros medios.</p>
-<h2>Finalidades</h2><p>Atender tus solicitudes de cotización, dar seguimiento a tus proyectos y contactarte sobre nuestros servicios, talleres y actividades.</p>
-<h2>Derechos ARCO</h2><p>Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición escribiendo a <a href="mailto:{c['email']}">{c['email']}</a>.</p>
-<h2>Cambios al aviso</h2><p>Cualquier modificación se publicará en esta misma página.</p></div>"""), noindex=True)
+FECHA_AVISO = "31 de diciembre de 2026"
+page("politica-de-privacidad.html", "Aviso de privacidad", "Aviso de privacidad de Fabjardin.",
+     hero_int("Aviso de privacidad", "Cómo tratamos tus datos personales.", ["Aviso de privacidad"])
+     + bloque("papel", f"""<div class="prosa">
+<p><strong>Última actualización:</strong> {FECHA_AVISO}. Este aviso se emite conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).</p>
+
+<h2>1. Quién es el responsable de tus datos</h2>
+<p>{RAZON} (en adelante, «Fabjardin»), con domicilio en {escape(c['address'])}, es responsable del tratamiento de los datos personales que nos proporciones. Para cualquier asunto sobre tus datos puedes escribir a <a href="mailto:{c['email']}">{c['email']}</a> o llamar al <a href="tel:{c['tel_href']}">{c['tel_label']}</a>.</p>
+
+<h2>2. Qué datos personales recabamos</h2>
+<ul>
+<li><strong>Datos de identificación y contacto:</strong> nombre, correo electrónico y teléfono (opcional).</li>
+<li><strong>Datos del proyecto:</strong> el servicio que solicitas, la descripción de tu proyecto y los archivos o imágenes que decidas compartirnos.</li>
+<li><strong>Datos de navegación:</strong> al visitar el sitio, el proveedor que lo aloja puede registrar tu dirección IP y datos técnicos del navegador. Fabjardin no los usa para identificarte.</li>
+</ul>
+<p>No solicitamos datos personales sensibles (como salud, origen étnico, creencias, vida sexual o datos biométricos). <strong>Por favor no los incluyas</strong> en el formulario ni en tus mensajes. Tampoco pedimos datos bancarios o financieros a través del sitio.</p>
+
+<h2>3. Para qué usamos tus datos</h2>
+<p><strong>Finalidades necesarias</strong> (sin ellas no podemos atenderte):</p>
+<ul><li>Responder tus solicitudes y preparar tu cotización.</li><li>Dar seguimiento a tu proyecto, entrega y facturación, cuando aplique.</li><li>Inscribirte y contactarte sobre talleres o programas en los que participes.</li></ul>
+<p><strong>Finalidades adicionales</strong> (puedes negarte y no afecta el servicio que solicitas):</p>
+<ul><li>Enviarte información sobre nuestros servicios, talleres y actividades.</li></ul>
+<p>Si no quieres que tratemos tus datos para las finalidades adicionales, escríbenos a <a href="mailto:{c['email']}">{c['email']}</a> con el asunto «No deseo comunicaciones». También puedes pedirlo en cualquier momento después.</p>
+
+<h2>4. Menores de edad</h2>
+<p>Algunas actividades educativas pueden incluir a personas menores de 18 años. En esos casos solo tratamos sus datos con el consentimiento de su madre, padre o tutor, y únicamente para la actividad en la que participan. Si crees que un menor nos envió datos sin ese consentimiento, escríbenos para eliminarlos.</p>
+
+<h2>5. Con quién compartimos tus datos</h2>
+<p>No vendemos ni cedemos tus datos a terceros para sus propios fines. Para operar usamos proveedores que tratan datos por nuestra cuenta, y solo para el servicio que nos prestan:</p>
+<ul>
+<li><strong>Servicio de formularios (Web3Forms):</strong> recibe lo que escribes en el formulario de contacto y nos lo entrega por correo. Puede operar con servidores fuera de México.</li>
+<li><strong>Proveedor de correo electrónico y de alojamiento del sitio:</strong> almacenan los mensajes que recibimos y alojan las páginas del sitio.</li>
+</ul>
+<p>Si nos escribes por WhatsApp, el servicio lo presta WhatsApp, que trata tus datos conforme a sus propias políticas. El mapa de ubicación que se muestra en el sitio es de Google, que puede recibir tu dirección IP al cargarlo.</p>
+<p>No realizamos transferencias de datos que requieran tu consentimiento. Solo los comunicaríamos sin él en los casos que permite la ley, por ejemplo por mandato de una autoridad competente. Si en el futuro necesitáramos transferirlos con otra finalidad, te lo informaremos y te pediremos tu autorización antes.</p>
+
+<h2>6. Cookies y tecnologías de rastreo</h2>
+<p>Este sitio no usa cookies propias ni herramientas de analítica o publicidad que te rastreen. El mapa incrustado de Google puede usar sus propias tecnologías según sus políticas. Puedes bloquearlas desde la configuración de tu navegador.</p>
+
+<h2>7. Tus derechos: acceso, rectificación, cancelación y oposición (ARCO)</h2>
+<p>Tienes derecho a <strong>acceder</strong> a tus datos y conocer cómo los usamos, a <strong>rectificarlos</strong> si son inexactos, a <strong>cancelarlos</strong> y a <strong>oponerte</strong> a su tratamiento. También puedes <strong>revocar tu consentimiento</strong> en cualquier momento, sin efectos retroactivos, y <strong>limitar el uso o la divulgación</strong> de tus datos.</p>
+<p><strong>Cómo ejercerlos:</strong> envía tu solicitud a <a href="mailto:{c['email']}">{c['email']}</a> con el asunto «Derechos ARCO», e incluye:</p>
+<ul><li>tu nombre completo y un correo o medio para responderte;</li><li>una copia de una identificación oficial (o, si actúas por otra persona, el documento que acredite tu representación);</li><li>la descripción clara de los datos y del derecho que quieres ejercer;</li><li>cualquier dato que nos ayude a localizarlos.</li></ul>
+<p>Te responderemos en un máximo de 20 días desde que recibamos tu solicitud. Si procede, la haremos efectiva dentro de los 15 días siguientes a nuestra respuesta. Ejercer estos derechos es gratuito; solo podrías cubrir, en su caso, los costos de reproducción o envío.</p>
+<p>Si consideras que tu derecho no fue atendido, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno, autoridad en materia de protección de datos personales en posesión de particulares.</p>
+
+<h2>8. Cómo protegemos tus datos</h2>
+<p>Usamos medidas razonables para proteger tus datos contra pérdida, acceso o uso no autorizado: el sitio se sirve con conexión cifrada (HTTPS) y el acceso a los mensajes recibidos está limitado al equipo de Fabjardin. Conservamos tus datos solo el tiempo necesario para las finalidades de este aviso y para cumplir obligaciones legales, y después los eliminamos o los dejamos de usar.</p>
+
+<h2>9. Cambios a este aviso</h2>
+<p>Si este aviso cambia, publicaremos la nueva versión en esta misma página con su fecha de actualización. Si el cambio altera las finalidades o las transferencias, te lo haremos saber por los medios de contacto que nos hayas dado.</p>
+
+<h2>10. Tu consentimiento</h2>
+<p>Al enviarnos tus datos por el formulario o por cualquier otro medio, después de haber tenido a tu disposición este aviso, entendemos que lo conoces y que aceptas el tratamiento que describe. Puedes retirar ese consentimiento cuando quieras, como se explica en el punto 7.</p></div>"""), noindex=True)
 page("terminos-de-los-servicios.html", "Términos de los servicios", "Términos de los servicios de Fabjardin.",
      hero_int("Términos de los servicios", "Condiciones generales para el uso de nuestros servicios.", ["Términos de los servicios"])
      + bloque("papel", f"""<div class="prosa">{BORRADOR}
@@ -1565,6 +1696,29 @@ def main():
 <script>location.replace("comunidad.html" + location.search + location.hash);</script></body></html>
 """)
     write("images/panal.svg", panal_svg())
+
+    # llms.txt: guía en texto plano para asistentes de IA (formato llmstxt.org)
+    L = [f"# {NAME}", "",
+         "> Fab Lab y centro de innovación y tecnologías creativas en Chalco de Díaz Covarrubias, Estado de México. "
+         "Fabricación digital (corte y grabado láser, impresión 3D, router CNC, corte de vinil, sublimación, electrónica), talleres, asesoría técnica, "
+         "innovación y emprendimiento. Atiende a Chalco y la Región Volcanes, desde una pieza hasta series, con envíos. Tiempo habitual de entrega: 3 a 5 días; el precio depende del proyecto.", "",
+         f"- Dirección: {DIR}", f"- Teléfono y WhatsApp: {CONTACT['tel_label']}", f"- Correo: {CONTACT['email']}", f"- Sitio: {SITE_URL}/", "",
+         "## Servicios de fabricación"]
+    for n, (sl, tit, desc, h1, intro, mats, usos) in SEO_SERV.items():
+        L.append(f"- [{h1}]({SITE_URL}/{sl}): {desc}")
+    L += ["", "## Organización",
+          f"- [Laboratorio]({SITE_URL}/laboratorio.html): equipos y servicios de fabricación digital.",
+          f"- [Innovación y emprendimiento]({SITE_URL}/{IE_SLUG}): acompañamiento de la idea al proyecto.",
+          f"- [Educación]({SITE_URL}/educacion.html): talleres, programas para escuelas e instituciones.",
+          f"- [Comunidad]({SITE_URL}/comunidad.html): noticias, menciones en prensa y próximas actividades.",
+          f"- [Nosotros]({SITE_URL}/nosotros.html): misión, visión, impacto y red mundial de Fab Labs.",
+          f"- [Contacto y cotización]({SITE_URL}/contacto.html): formulario, teléfono, WhatsApp y ubicación.", "",
+          "## Zonas que atendemos"]
+    for z in ZONAS:
+        L.append(f"- [{z['nombre']}]({SITE_URL}/{z['slug']}): {z['desc']}")
+    L += ["", "## Opcional", f"- [Aviso de privacidad]({SITE_URL}/politica-de-privacidad.html)", f"- [Sitemap XML]({SITE_URL}/sitemap.xml)", ""]
+    write("llms.txt", "\n".join(L))
+
     write("images/panal-claro.svg", panal_svg("#ffffff", ".08"))
 
     urls = [s for s, p in PAGES.items() if not p[3]]

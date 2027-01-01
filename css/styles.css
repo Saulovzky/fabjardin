@@ -922,3 +922,10 @@ body[data-tono="azul"] .bloque--tinta .panel p { color: var(--suave); }
 /* Texto de apertura más compacto */
 .hero-int--lineal .entrada { font-size: clamp(.95rem, 1.1vw, 1.02rem); line-height: 1.55; }
 .hero-int--lineal .entrada { max-width: 96ch; }
+
+/* Aviso simplificado junto al formulario y listas del aviso de privacidad */
+.aviso-form { margin-top: 1rem; font-size: .88rem; line-height: 1.55; color: var(--suave); max-width: 62ch; }
+.aviso-form a { color: var(--tinta); text-decoration: underline; }
+.prosa ul { margin: .4rem 0 1rem 1.2rem; padding: 0; }
+.prosa li { margin: .3rem 0; line-height: 1.6; }
+.prosa h2 { margin-top: 2rem; }
