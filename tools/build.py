@@ -93,7 +93,7 @@ HOJA = [
     ("Router CNC", "Madera, MDF, OSB, aluminio y plásticos de ingeniería", "Mobiliario, stands para ferias, estructuras paramétricas y moldes"),
     ("Corte de vinil", "Vinil adhesivo, vinil textil y cobre adhesivo", "Stickers, rotulación de ventanas, camisetas y circuitos flexibles"),
     ("Circuitos", "Iluminación, motores y electrónica", "Letreros neón, logos iluminados y maquetas con movimiento"),
-    ("Escáner 3D", "Objetos reales de 1 cm a 2 m", "Escáner portátil Creality Pika: planos de piezas rotas, digitalizar artesanías y personalización médica"),
+    ("Escáner 3D", "Objetos reales de 1 cm a 2 m", "Escáner portátil Creality Pika, en el taller o en tu lugar: planos de piezas rotas, digitalizar artesanías y personalización médica"),
     ("Asesoría y diseño", "Tu idea o tus archivos", "Modelado 3D y CAD, vectorización y consultoría de producto"),
     ("Mantenimiento de equipos", "Impresoras 3D y cortadoras láser", "Mantenimiento preventivo y correctivo: limpieza, calibración y reparación"),
 ]
@@ -1560,6 +1560,7 @@ FAQ_EDU = [
 FAQ_ESC = [
     ("¿Qué escáner 3D usan?", "Un Creality Pika, escáner portátil de mano con láser azul y luz infrarroja. Declara una precisión de hasta 0.03 mm en condiciones de laboratorio; en la práctica depende del objeto y del entorno."),
     ("¿Qué tamaño de objeto pueden escanear?", "Desde unos 10 mm hasta unos 2 metros, según el fabricante. Cuéntanos las medidas y el material y confirmamos cómo capturarlo."),
+    ("¿Escanean en mi domicilio o negocio?", "Sí. Escaneamos en nuestro laboratorio, trayéndonos la pieza, o en el lugar donde estés, porque el escáner es portátil. Cuéntanos dónde está el objeto y lo coordinamos."),
     ("¿Qué objetos puedo digitalizar?", "Piezas rotas o antiguas, artesanías, figuras, refacciones y partes del cuerpo para personalización médica."),
     ("¿Qué archivo recibo al final del escaneo?", "Un modelo 3D editable, que podemos entregarte en formatos como STL, OBJ o PLY, listo para modelar, modificar o fabricar."),
     ("¿Pueden fabricar una copia de la pieza escaneada?", "Sí. Con el archivo podemos imprimirla en 3D, cortarla con láser o tallarla en el router CNC, según el material y el uso."),
@@ -1589,7 +1590,7 @@ insertar_antes("escaner-3d-chalco.html", '<section class="bloque bloque--papel" 
       '<p>Es útil para reponer una pieza rota o descontinuada, para reproducir o mejorar una artesanía, para adaptar un accesorio a un objeto que ya tienes y para personalización médica a partir de partes del cuerpo. Después de escanear, el mismo laboratorio puede modelar ajustes en 3D y CAD y fabricar la pieza, así que no tienes que coordinar varios proveedores.</p>'
       '<p>Cada objeto es distinto: el tamaño, el material y el acabado influyen en cómo se captura. Por eso cotizamos según lo que quieras digitalizar. Cuéntanos qué necesitas y, si puedes, envíanos fotos y medidas.</p></div>', "para-que-sirve")
     + bloque("hoja", cabeza("Cómo trabajamos") + pasos([
-        ("Cuéntanos qué quieres digitalizar", "Objeto, medidas, material y para qué necesitas el archivo."),
+        ("Cuéntanos qué quieres digitalizar", "Objeto, medidas, material y para qué necesitas el archivo. Puedes traernos la pieza o escaneamos en tu lugar."),
         ("Capturamos el objeto", "Lo escaneamos con un escáner portátil Creality Pika para obtener un modelo 3D fiel a la pieza real."),
         ("Preparamos el archivo", "Lo limpiamos y lo dejamos editable para modelar, modificar o fabricar."),
         ("Fabricamos si lo necesitas", "Con el archivo podemos imprimir en 3D, cortar con láser o tallar en router CNC."),
