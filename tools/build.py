@@ -1604,7 +1604,7 @@ page("politica-de-privacidad.html", "Aviso de privacidad", "Aviso de privacidad 
 <p><strong>Última actualización:</strong> {FECHA_AVISO}. Este aviso se emite conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).</p>
 
 <h2>1. Quién es el responsable de tus datos</h2>
-<p>{RAZON} (en adelante, «Fabjardin»), con domicilio en {escape(c['address'])}, es responsable del tratamiento de los datos personales que nos proporciones. Para cualquier asunto sobre tus datos puedes escribir a <a href="mailto:{c['email']}">{c['email']}</a> o llamar al <a href="tel:{c['tel_href']}">{c['tel_label']}</a>.</p>
+<p>{RAZON} (en adelante, «Fabjardin»), con domicilio en C. 5 de Febrero No. 23, Col. La Bomba, C.P. 56600, Chalco de Díaz Covarrubias, Estado de México, es responsable del tratamiento de los datos personales que nos proporciones. Para cualquier asunto sobre tus datos puedes escribir a <a href="mailto:{c['email']}">{c['email']}</a> o llamar al <a href="tel:{c['tel_href']}">{c['tel_label']}</a>.</p>
 
 <h2>2. Qué datos personales recabamos</h2>
 <ul>
@@ -1625,16 +1625,12 @@ page("politica-de-privacidad.html", "Aviso de privacidad", "Aviso de privacidad 
 <p>Algunas actividades educativas pueden incluir a personas menores de 18 años. En esos casos solo tratamos sus datos con el consentimiento de su madre, padre o tutor, y únicamente para la actividad en la que participan. Si crees que un menor nos envió datos sin ese consentimiento, escríbenos para eliminarlos.</p>
 
 <h2>5. Con quién compartimos tus datos</h2>
-<p>No vendemos ni cedemos tus datos a terceros para sus propios fines. Para operar usamos proveedores que tratan datos por nuestra cuenta, y solo para el servicio que nos prestan:</p>
-<ul>
-<li><strong>Servicio de formularios (Web3Forms):</strong> recibe lo que escribes en el formulario de contacto y nos lo entrega por correo. Puede operar con servidores fuera de México.</li>
-<li><strong>Proveedor de correo electrónico y de alojamiento del sitio:</strong> almacenan los mensajes que recibimos y alojan las páginas del sitio.</li>
-</ul>
-<p>Si nos escribes por WhatsApp, el servicio lo presta WhatsApp, que trata tus datos conforme a sus propias políticas. El mapa de ubicación que se muestra en el sitio es de Google, que puede recibir tu dirección IP al cargarlo.</p>
+<p>No vendemos ni cedemos tus datos a terceros para sus propios fines. Para operar usamos proveedores de servicios tecnológicos (para recibir el formulario, el correo electrónico y el alojamiento del sitio) que tratan datos por nuestra cuenta y solo para el servicio que nos prestan. Algunos pueden operar con servidores fuera de México.</p>
+<p>Si nos escribes por WhatsApp, el servicio lo presta la propia aplicación, que trata tus datos conforme a sus políticas. El mapa de ubicación del sitio es un contenido de un tercero, que puede recibir tu dirección IP al cargarse.</p>
 <p>No realizamos transferencias de datos que requieran tu consentimiento. Solo los comunicaríamos sin él en los casos que permite la ley, por ejemplo por mandato de una autoridad competente. Si en el futuro necesitáramos transferirlos con otra finalidad, te lo informaremos y te pediremos tu autorización antes.</p>
 
 <h2>6. Cookies y tecnologías de rastreo</h2>
-<p>Este sitio no usa cookies propias ni herramientas de analítica o publicidad que te rastreen. El mapa incrustado de Google puede usar sus propias tecnologías según sus políticas. Puedes bloquearlas desde la configuración de tu navegador.</p>
+<p>Este sitio no usa cookies propias ni herramientas de analítica o publicidad que te rastreen. El mapa incrustado puede usar sus propias tecnologías según las políticas de su proveedor. Puedes bloquearlas desde la configuración de tu navegador.</p>
 
 <h2>7. Tus derechos: acceso, rectificación, cancelación y oposición (ARCO)</h2>
 <p>Tienes derecho a <strong>acceder</strong> a tus datos y conocer cómo los usamos, a <strong>rectificarlos</strong> si son inexactos, a <strong>cancelarlos</strong> y a <strong>oponerte</strong> a su tratamiento. También puedes <strong>revocar tu consentimiento</strong> en cualquier momento, sin efectos retroactivos, y <strong>limitar el uso o la divulgación</strong> de tus datos.</p>
