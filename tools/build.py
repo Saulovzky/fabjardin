@@ -76,7 +76,7 @@ SERVICES = [
      "Desde crear el plano de una pieza rota o antigua para hacer un repuesto, hasta digitalizar artesanías o partes del cuerpo para personalización médica."),
     ("Asesoría y diseño", "asesoria-y-diseno.webp", "Más que máquinas: revisamos contigo tu proyecto y te sugerimos el mejor camino.",
      "Prototipado, servicio de modelado 3D y CAD, servicios de vectorización y consultoría para desarrollo de producto."),
-    ("Mantenimiento de equipos", "mantenimiento-de-equipos.webp", "Mantenimiento preventivo y correctivo de impresoras 3D y cortadoras láser.",
+    ("Mantenimiento de equipos", "mantenimiento-impresora-3d-chalco.webp", "Mantenimiento preventivo y correctivo de impresoras 3D y cortadoras láser.",
      "Limpieza, calibración, diagnóstico y reparación para que tu equipo vuelva a trabajar bien y dure más."),
 ]
 SERVICE_OPTIONS = [s[0] for s in SERVICES] + [
@@ -1200,7 +1200,7 @@ def extra_servicio(nombre):
     return out
 
 
-ALT_FOTO = {"Mantenimiento de equipos": "Técnico realizando mantenimiento a una impresora 3D"}
+ALT_FOTO = {"Mantenimiento de equipos": "Mantenimiento preventivo y correctivo de impresora 3D en Chalco: técnico ajustando el cabezal de impresión"}
 TIT_COL1 = {"Mantenimiento de equipos": "Equipos que atendemos"}
 TIT_COL2 = {"Mantenimiento de equipos": "Qué ofrecemos"}
 
