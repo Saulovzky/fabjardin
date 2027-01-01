@@ -16,7 +16,7 @@
 - [Router CNC en Chalco](https://fabjardin.com/router-cnc-chalco.html): Router CNC en Chalco: corte y tallado 2.5D en cama de 122 × 244 cm, madera, MDF, aluminio y plásticos. Desde 1 pieza y con envíos.
 - [Corte de vinil y rotulación en Chalco](https://fabjardin.com/corte-de-vinil-chalco.html): Corte de vinil en Chalco: adhesivo, textil, reflectante, papel y cobre adhesivo, hasta 60 cm de ancho. Desde 1 pieza, entrega en 3 a 5 días y envíos.
 - [Letreros neón y electrónica en Chalco](https://fabjardin.com/letreros-neon-y-electronica-chalco.html): Letreros neón LED, logos iluminados y electrónica a medida en Chalco: PCB, Arduino, ESP32 y motores. Desde 1 pieza, 3 a 5 días y envíos.
-- [Escaneo 3D en Chalco](https://fabjardin.com/escaner-3d-chalco.html): Escaneo 3D en Chalco: digitaliza objetos reales y conviértelos en un archivo editable. Planos de piezas rotas, artesanías y personalización médica.
+- [Escaneo 3D en Chalco](https://fabjardin.com/escaner-3d-chalco.html): Escaneo 3D en Chalco con escáner portátil Creality Pika: objetos de 1 cm a 2 m, precisión de hasta 0.03 mm. Archivo editable STL, OBJ o PLY y fabricación.
 - [Asesoría técnica y diseño de producto en Chalco](https://fabjardin.com/modelado-3d-y-cad-chalco.html): Asesoría técnica en Chalco para todo tu proyecto: de la idea al prototipo y la fabricación. Diseño, modelado 3D, CAD, vectorización, materiales y procesos.
 - [Mantenimiento de impresoras 3D y cortadoras láser en Chalco](https://fabjardin.com/mantenimiento-impresoras-3d-y-laser-chalco.html): Mantenimiento preventivo y correctivo de impresoras 3D y cortadoras láser en Chalco: limpieza, calibración, diagnóstico y reparación. Cotiza tu equipo.
 

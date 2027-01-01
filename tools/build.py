@@ -93,7 +93,7 @@ HOJA = [
     ("Router CNC", "Madera, MDF, OSB, aluminio y plásticos de ingeniería", "Mobiliario, stands para ferias, estructuras paramétricas y moldes"),
     ("Corte de vinil", "Vinil adhesivo, vinil textil y cobre adhesivo", "Stickers, rotulación de ventanas, camisetas y circuitos flexibles"),
     ("Circuitos", "Iluminación, motores y electrónica", "Letreros neón, logos iluminados y maquetas con movimiento"),
-    ("Escáner 3D", "Objetos reales", "Planos de piezas rotas, digitalizar artesanías y personalización médica"),
+    ("Escáner 3D", "Objetos reales de 1 cm a 2 m", "Escáner portátil Creality Pika: planos de piezas rotas, digitalizar artesanías y personalización médica"),
     ("Asesoría y diseño", "Tu idea o tus archivos", "Modelado 3D y CAD, vectorización y consultoría de producto"),
     ("Mantenimiento de equipos", "Impresoras 3D y cortadoras láser", "Mantenimiento preventivo y correctivo: limpieza, calibración y reparación"),
 ]
@@ -764,12 +764,12 @@ SEO_SERV = {
         ["Neón LED flex", "Letras 3D iluminadas", "Logos en acrílico con LED", "PCB", "Arduino y ESP32", "Motores"],
         ["Iluminar un logo", "Construir letreros neón", "Dar movimiento a una maqueta o a una base de pastel", "Controlar luces y sensores con Arduino o ESP32"]),
     "Escáner 3D": ("escaner-3d-chalco.html",
-        "Escaneo 3D de piezas y objetos en Chalco | Fabjardin",
-        "Escaneo 3D en Chalco: digitaliza objetos reales y conviértelos en un archivo editable. Planos de piezas rotas, artesanías y personalización médica.",
+        "Escaneo 3D en Chalco: piezas de 1 cm a 2 m | Fabjardin",
+        "Escaneo 3D en Chalco con escáner portátil Creality Pika: objetos de 1 cm a 2 m, precisión de hasta 0.03 mm. Archivo editable STL, OBJ o PLY y fabricación.",
         "Escaneo 3D en Chalco",
-        "Capturamos y digitalizamos objetos reales para convertirlos en un archivo digital editable.",
-        ["Objetos reales"],
-        ["Crear el plano de una pieza rota o antigua para hacer un repuesto", "Digitalizar artesanías", "Personalización médica a partir de partes del cuerpo"]),
+        "Digitalizamos objetos reales con un escáner 3D portátil Creality Pika y los convertimos en un archivo digital editable, listo para modelar o fabricar.",
+        ["Objetos desde 1 cm hasta 2 m", "Piezas rotas o antiguas", "Artesanías y figuras", "Partes del cuerpo (personalización médica)"],
+        ["Crear el plano de una pieza rota o antigua para hacer un repuesto", "Digitalizar artesanías", "Personalización médica a partir de partes del cuerpo", "Copiar o mejorar una pieza que ya existe"]),
     "Asesoría y diseño": ("modelado-3d-y-cad-chalco.html",
         "Asesoría técnica y diseño de producto en Chalco | Fabjardin",
         "Asesoría técnica en Chalco para todo tu proyecto: de la idea al prototipo y la fabricación. Diseño, modelado 3D, CAD, vectorización, materiales y procesos.",
@@ -1536,7 +1536,7 @@ FAQ_INDEX = [
     ("¿Hacen envíos?", "Sí, hacemos envíos. Al cotizar dinos a dónde lo necesitas."),
 ]
 FAQ_LAB = [
-    ("¿Qué equipos tiene el laboratorio?", "Cortadoras y grabadoras láser CO2, grabadora láser UV, impresoras 3D de filamento y de resina, router CNC, plotter de corte de vinil, sublimación con plancha de calor y un área de electrónica."),
+    ("¿Qué equipos tiene el laboratorio?", "Cortadoras y grabadoras láser CO2, grabadora láser UV, impresoras 3D de filamento y de resina, router CNC, plotter de corte de vinil, sublimación con plancha de calor y un área de electrónica. También contamos con un escáner 3D portátil Creality Pika para digitalizar objetos reales."),
     ("¿Necesito saber diseñar para fabricar una pieza?", "No. Si tienes una idea o un dibujo, modelamos en 3D y CAD o vectorizamos tu archivo, y te asesoramos con los materiales y el proceso."),
     ("¿Cómo pido una cotización?", "Cuéntanos qué necesitas en el formulario de contacto o por WhatsApp, y te respondemos con la mejor solución. Conviene adjuntar tu archivo o una referencia."),
     ("¿Cuánto tarda un trabajo?", "Lo habitual es de 3 a 5 días, según la complejidad y la cantidad. El precio depende del proyecto."),
@@ -1558,11 +1558,12 @@ FAQ_EDU = [
     ("¿Dónde se imparten?", f"En nuestro laboratorio en {DIR}. Si tu institución necesita otra modalidad, lo platicamos."),
 ]
 FAQ_ESC = [
-    ("¿Qué objetos puedo digitalizar?", "Objetos reales como piezas rotas o antiguas, artesanías y partes del cuerpo para personalización médica."),
-    ("¿Qué recibo al final del escaneo?", "Un archivo digital editable del objeto, listo para modelar, modificar o fabricar."),
+    ("¿Qué escáner 3D usan?", "Un Creality Pika, escáner portátil de mano con láser azul y luz infrarroja. Declara una precisión de hasta 0.03 mm en condiciones de laboratorio; en la práctica depende del objeto y del entorno."),
+    ("¿Qué tamaño de objeto pueden escanear?", "Desde unos 10 mm hasta unos 2 metros, según el fabricante. Cuéntanos las medidas y el material y confirmamos cómo capturarlo."),
+    ("¿Qué objetos puedo digitalizar?", "Piezas rotas o antiguas, artesanías, figuras, refacciones y partes del cuerpo para personalización médica."),
+    ("¿Qué archivo recibo al final del escaneo?", "Un modelo 3D editable, que podemos entregarte en formatos como STL, OBJ o PLY, listo para modelar, modificar o fabricar."),
     ("¿Pueden fabricar una copia de la pieza escaneada?", "Sí. Con el archivo podemos imprimirla en 3D, cortarla con láser o tallarla en el router CNC, según el material y el uso."),
     ("¿Cuánto cuesta escanear una pieza?", "Depende del objeto y de lo que necesites obtener. Cuéntanos qué quieres digitalizar y te cotizamos."),
-    ("¿Hay un tamaño máximo de objeto?", "Cuéntanos las medidas y el material de tu objeto y confirmamos si podemos digitalizarlo."),
 ]
 for _s, _f in (("index.html", FAQ_INDEX), ("laboratorio.html", FAQ_LAB), ("nosotros.html", FAQ_NOS), ("educacion.html", FAQ_EDU), ("escaner-3d-chalco.html", FAQ_ESC)):
     FAQ_POR_SLUG[_s] = _f
@@ -1589,7 +1590,7 @@ insertar_antes("escaner-3d-chalco.html", '<section class="bloque bloque--papel" 
       '<p>Cada objeto es distinto: el tamaño, el material y el acabado influyen en cómo se captura. Por eso cotizamos según lo que quieras digitalizar. Cuéntanos qué necesitas y, si puedes, envíanos fotos y medidas.</p></div>', "para-que-sirve")
     + bloque("hoja", cabeza("Cómo trabajamos") + pasos([
         ("Cuéntanos qué quieres digitalizar", "Objeto, medidas, material y para qué necesitas el archivo."),
-        ("Capturamos el objeto", "Lo digitalizamos para obtener un modelo 3D fiel a la pieza real."),
+        ("Capturamos el objeto", "Lo escaneamos con un escáner portátil Creality Pika para obtener un modelo 3D fiel a la pieza real."),
         ("Preparamos el archivo", "Lo limpiamos y lo dejamos editable para modelar, modificar o fabricar."),
         ("Fabricamos si lo necesitas", "Con el archivo podemos imprimir en 3D, cortar con láser o tallar en router CNC."),
     ]), "proceso")
