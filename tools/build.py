@@ -76,7 +76,7 @@ SERVICES = [
      "Desde crear el plano de una pieza rota o antigua para hacer un repuesto, hasta digitalizar artesanías o partes del cuerpo para personalización médica."),
     ("Asesoría y diseño", "asesoria-y-diseno.webp", "Más que máquinas: revisamos contigo tu proyecto y te sugerimos el mejor camino.",
      "Prototipado, servicio de modelado 3D y CAD, servicios de vectorización y consultoría para desarrollo de producto."),
-    ("Mantenimiento de equipos", "corte-laser-co2.webp", "Mantenimiento preventivo y correctivo de impresoras 3D y cortadoras láser.",
+    ("Mantenimiento de equipos", "mantenimiento-de-equipos.webp", "Mantenimiento preventivo y correctivo de impresoras 3D y cortadoras láser.",
      "Limpieza, calibración, diagnóstico y reparación para que tu equipo vuelva a trabajar bien y dure más."),
 ]
 SERVICE_OPTIONS = [s[0] for s in SERVICES] + [
@@ -1101,23 +1101,24 @@ SERV_EXTRA = {
     "Mantenimiento de equipos": {
         "resumen": ("En resumen",
             "Fabjardin ofrece mantenimiento preventivo y correctivo de impresoras 3D y cortadoras láser en Chalco, Estado de México. Limpiamos, revisamos, calibramos y reparamos impresoras 3D de filamento y de resina, y cortadoras láser, para que vuelvan a trabajar bien y duren más. "
-            "Usamos este tipo de equipos en nuestro laboratorio, por lo que conocemos sus fallas más comunes. Cuéntanos la marca, el modelo y la falla, y te decimos cómo atenderlo. El tiempo y el precio dependen del equipo y del trabajo."),
+            "Atendemos en nuestro laboratorio en Chalco y también a domicilio. Usamos este tipo de equipos a diario, por lo que conocemos sus fallas más comunes. Cuéntanos la marca, el modelo y la falla, y te decimos cómo atenderlo. El tiempo y el precio dependen del equipo y del trabajo."),
         "titulo_mat": "Qué incluye el mantenimiento",
         "grupos": [
             ("Preventivo en impresoras 3D", ["Limpieza general y de la boquilla", "Lubricación de guías y ejes", "Revisión de bandas, tensión y tornillería", "Nivelación y calibración de la cama", "Revisión de ventiladores y cableado", "En resina: limpieza de la cuba y de la pantalla"]),
             ("Preventivo en cortadoras láser", ["Limpieza y alineación de espejos y lente", "Revisión del enfriamiento", "Revisión de la extracción de humos", "Enfoque y calibración", "Revisión de correas, rieles y movimiento"]),
             ("Correctivo: diagnóstico y reparación", ["Obstrucciones y cambio de boquilla, hotend o extrusor", "Fallas de temperatura, cama caliente, motores o tarjeta", "Piezas con defectos de impresión o de corte", "Láser con poca potencia o que no corta bien", "Cambio de piezas desgastadas"]),
         ],
-        "nota": "Cuéntanos la marca, el modelo y qué le pasa a tu equipo (con fotos o video si puedes) y te decimos cómo atenderlo.",
+        "nota": "Atendemos en nuestro laboratorio y a domicilio. Cuéntanos la marca, el modelo y qué le pasa a tu equipo (con fotos o video si puedes) y te decimos cómo atenderlo.",
         "pasos": [
-            ("Nos cuentas tu equipo y la falla", "Marca, modelo y síntoma. Las fotos o un video ayudan a adelantar el diagnóstico."),
-            ("Diagnóstico y cotización", "Revisamos el equipo y te decimos qué necesita y cuánto cuesta. El precio depende del equipo y del trabajo."),
+            ("Nos cuentas tu equipo y la falla", "Marca, modelo y síntoma. Las fotos o un video ayudan a adelantar el diagnóstico. Dinos si prefieres llevarlo al laboratorio o que vayamos a tu domicilio."),
+            ("Diagnóstico y cotización", "Revisamos el equipo, en el laboratorio o a domicilio, y te decimos qué necesita y cuánto cuesta. El precio depende del equipo y del trabajo."),
             ("Mantenimiento o reparación", "Limpiamos, calibramos o reparamos según el caso. El tiempo depende del equipo y de la falla."),
             ("Pruebas y entrega", "Probamos el equipo antes de entregártelo para confirmar que trabaja bien."),
         ],
         "faq": [
             ("¿Qué es el mantenimiento preventivo?", "Es la revisión periódica de tu equipo antes de que falle: limpieza, lubricación, calibración y revisión de piezas, para evitar fallas y alargar su vida útil."),
             ("¿Qué es el mantenimiento correctivo?", "Es el diagnóstico y la reparación de un equipo que ya falla: por ejemplo, una impresora que no extruye o una cortadora láser que no corta bien."),
+            ("¿Atienden en el laboratorio o a domicilio?", "Las dos cosas: puedes llevar tu equipo a nuestro laboratorio en Chalco o pedirnos que vayamos a tu domicilio. Cuéntanos dónde está tu equipo y lo coordinamos."),
             ("¿Qué equipos atienden?", "Impresoras 3D de filamento y de resina, y cortadoras láser CO2. Si tienes otro tipo de equipo, cuéntanos cuál es y vemos si podemos atenderlo."),
             ("¿De qué marcas?", "Cuéntanos la marca y el modelo de tu equipo y te decimos si podemos atenderlo."),
             ("¿Cada cuánto debo darle mantenimiento a mi impresora 3D o cortadora láser?", "Depende de cuánto la uses y del material con que trabajes. Un equipo de uso intensivo necesita revisiones más frecuentes; escríbenos y te recomendamos una frecuencia."),
@@ -1199,6 +1200,7 @@ def extra_servicio(nombre):
     return out
 
 
+ALT_FOTO = {"Mantenimiento de equipos": "Técnico realizando mantenimiento a una impresora 3D"}
 TIT_COL1 = {"Mantenimiento de equipos": "Equipos que atendemos"}
 TIT_COL2 = {"Mantenimiento de equipos": "Qué ofrecemos"}
 
@@ -1210,7 +1212,7 @@ def pagina_servicio(nombre, i):
     page_slug_titles[slug] = tit
     page(slug, h1, desc,
          hero_int(h1, lead_resumen(nombre, intro), ['<a href="laboratorio.html">Laboratorio</a>', escape(nombre)], lineal=True)
-         + bloque("papel", '<div class="serv-dos">' + (f'<figure class="serv-foto">{foto("images/servicios/" + archivo, f"{h1}: {nombre} en el laboratorio de fabricación digital de Fabjardin")}</figure>' if archivo else "")
+         + bloque("papel", '<div class="serv-dos">' + (f'<figure class="serv-foto">{foto("images/servicios/" + archivo, ALT_FOTO.get(nombre, f"{h1}: {nombre} en el laboratorio de fabricación digital de Fabjardin"))}</figure>' if archivo else "")
                   + f'<div class="serv-col"><h2>{TIT_COL1.get(nombre, "Materiales con los que trabajamos")}</h2>' + puntos(mats)
                   + f'</div><div class="serv-col serv-col--2"><h2>{TIT_COL2.get(nombre, "Para qué sirve")}</h2>' + puntos(usos) + '</div></div>', "materiales")
          + extra_servicio(nombre)
