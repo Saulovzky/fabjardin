@@ -24,7 +24,7 @@ CONTACT = {
     "tel_label": "55 7657 1685",
     "tel_href": "+525576571685",
     "wa": "https://wa.me/525576571685?text=Hola%20Fabjardin%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n",
-    "address": "C. 5 de Febrero No. 23B, Col. La Bomba, C.P. 56600, Chalco de Díaz Covarrubias, Estado de México",
+    "address": "C. 5 de Febrero No. 23, Col. La Bomba, C.P. 56600, Chalco de Díaz Covarrubias, Estado de México",
     "maps": "https://maps.app.goo.gl/UQqeSkzYNFNghbhFA",
 }
 IMPACT_REPORT = "https://heyzine.com/flip-book/5ed696c717.html#page/1"
@@ -291,7 +291,7 @@ def jsonld(slug, titulo, desc, cuerpo=""):
         "name": NAME, "alternateName": f"{NAME} · {TAGLINE}", "description": "Fab Lab y centro de innovación en Chalco: fabricación digital, educación, innovación y emprendimiento.",
         "url": f"{SITE_URL}/", "logo": f"{SITE_URL}/images/logo.png", "image": f"{SITE_URL}/images/og-fabjardin.png",
         "telephone": CONTACT["tel_href"], "email": CONTACT["email"],
-        "address": {"@type": "PostalAddress", "streetAddress": "C. 5 de Febrero No. 23B, Col. La Bomba", "postalCode": "56600",
+        "address": {"@type": "PostalAddress", "streetAddress": "C. 5 de Febrero No. 23, Col. La Bomba", "postalCode": "56600",
                     "addressLocality": "Chalco de Díaz Covarrubias", "addressRegion": "Estado de México", "addressCountry": "MX"},
         "geo": {"@type": "GeoCoordinates", "latitude": 19.268692, "longitude": -98.893862},
         "hasMap": CONTACT["maps"], "areaServed": {"@type": "AdministrativeArea", "name": "Chalco y Región Volcanes, Estado de México"},
@@ -809,7 +809,7 @@ page("laboratorio.html", "Laboratorio de fabricación digital",
 
 # Contenido ampliado por servicio (respuesta directa, materiales, proceso y preguntas frecuentes)
 RAZON = "FABJARDÍN S.A.S. de C.V."
-DIR = "C. 5 de Febrero No. 23B, Col. La Bomba, Chalco de Díaz Covarrubias, Estado de México"
+DIR = "C. 5 de Febrero No. 23, Col. La Bomba, Chalco de Díaz Covarrubias, Estado de México"
 SERV_EXTRA = {
     "Corte láser CO2": {
         "resumen": ("En resumen",
